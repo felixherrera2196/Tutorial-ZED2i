@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+zed_venv/
+# pesos y modelos descargados
+*.pt
+*.engine
+*.onnx
+# grabaciones y resultados
+*.svo
+*.svo2
+*.csv
+runs/

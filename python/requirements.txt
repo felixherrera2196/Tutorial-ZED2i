@@ -1,0 +1,11 @@
+# Dependencias de los ejemplos de Python.
+#
+# IMPORTANTE: pyzed NO está aquí. Se instala con el script del ZED SDK, dentro del venv activo:
+#     python /usr/local/zed/get_python_api.py
+#
+# Ultralytics instala PyTorch. En Linux x86_64 el wheel de PyPI ya trae soporte CUDA.
+# Si torch.cuda.is_available() sale False, ver docs/08_solucion_problemas.md.
+
+numpy
+opencv-python>=4.8
+ultralytics>=8.4  # 8.4+ incluye YOLO26

@@ -1,2 +1,104 @@
-# Tutorial-ZED2i
-Tutorial sobre ZED 2i
+# ZED 2i desde cero — Tutorial paso a paso (en español)
+
+Guía práctica para poner a funcionar una cámara estéreo **Stereolabs ZED 2i** desde una PC con Ubuntu recién instalada hasta un **detector YOLO en Python que te dice dónde está cada objeto en 3D** (X, Y, Z en metros).
+
+> 🗺️ **Hoja de ruta**: esta versión cubre hasta YOLO + Python. La integración con **ROS 2** se agregará en una fase posterior (ver [Roadmap](#roadmap)).
+
+---
+
+## ¿Qué vas a lograr?
+
+```
+ PC con GPU NVIDIA
+   │
+   ├─ 1. Driver NVIDIA ──────────► nvidia-smi funciona
+   ├─ 2. CUDA Toolkit ───────────► nvcc --version funciona
+   ├─ 3. ZED SDK ────────────────► ZED_Diagnostic sale en verde
+   ├─ 4. Herramientas Stereolabs ► ves imagen, profundidad, nube de puntos, IMU
+   ├─ 5. Calibración ────────────► verificas / restauras / recalibras
+   ├─ 6. API de Python (pyzed) ──► tus propios scripts leen la cámara
+   └─ 7. YOLO + ZED ─────────────► "persona a 2.35 m  (X=-0.41, Y=0.12, Z=2.31)"
+```
+
+## Índice del tutorial
+
+Síguelo **en orden**; cada capítulo termina con una verificación para que sepas que puedes pasar al siguiente.
+
+| # | Capítulo | Qué haces |
+|---|----------|-----------|
+| 0 | [Requisitos de hardware](docs/00_requisitos.md) | Revisar GPU, USB 3, sistema operativo |
+| 1 | [Driver de la tarjeta NVIDIA](docs/01_driver_nvidia.md) | Instalar y verificar el driver |
+| 2 | [CUDA](docs/02_cuda.md) | Elegir e instalar la versión correcta de CUDA |
+| 3 | [ZED SDK](docs/03_zed_sdk.md) | Instalar el SDK y validar con ZED Diagnostic |
+| 4 | [Herramientas de Stereolabs](docs/04_herramientas_stereolabs.md) | ZED Explorer/Studio, Depth Viewer, Sensor Viewer, ZEDfu, grabación SVO |
+| 5 | [Calibración](docs/05_calibracion.md) | Calibración de fábrica, autocalibración, ZED Calibration, IMU, OpenCV |
+| 6 | [API de Python](docs/06_python_api.md) | Entorno virtual, `pyzed`, primeros scripts |
+| 7 | [YOLO + ubicación 3D](docs/07_yolo_ubicacion_3d.md) | Ultralytics + OpenCV + nube de puntos |
+| 8 | [Solución de problemas](docs/08_solucion_problemas.md) | Errores comunes y cómo arreglarlos |
+| A | [Anexo: Windows](docs/anexo_windows.md) | Mismo flujo resumido para Windows |
+
+## Estructura del repositorio
+
+```
+Tutorial-ZED2i/
+├── README.md                  ← estás aquí
+├── docs/                      ← el tutorial, capítulo por capítulo
+├── scripts/                   ← ayudas de instalación/verificación (bash)
+│   ├── 00_verificar_sistema.sh
+│   ├── 01_instalar_driver_nvidia.sh
+│   ├── 02_instalar_cuda.sh
+│   ├── 03_instalar_zed_sdk.sh
+│   └── 04_crear_entorno_python.sh
+└── python/                    ← ejemplos en Python
+    ├── requirements.txt
+    ├── zed_comun.py           ← funciones compartidas (abrir cámara, args, etc.)
+    ├── 00_verificar_entorno.py
+    ├── 01_hola_zed.py
+    ├── 02_profundidad_click.py
+    ├── 03_sensores_imu.py
+    ├── 04_grabar_svo.py
+    ├── 05_yolo_ubicacion_3d.py     ← detector principal (sencillo)
+    └── 06_yolo_zed_tracking.py     ← versión avanzada con tracking del SDK
+```
+
+## Inicio rápido (si ya sabes lo que haces)
+
+```bash
+git clone https://github.com/felixherrera2196/Tutorial-ZED2i.git && cd Tutorial-ZED2i
+
+bash scripts/00_verificar_sistema.sh          # ¿qué tengo instalado?
+bash scripts/01_instalar_driver_nvidia.sh     # driver (reinicia después)
+bash scripts/02_instalar_cuda.sh 12.8         # la versión que pida tu instalador del ZED SDK
+bash scripts/03_instalar_zed_sdk.sh ~/Descargas/ZED_SDK_Ubuntu*.zstd.run
+bash scripts/04_crear_entorno_python.sh       # venv + pyzed + ultralytics + opencv
+
+source ~/zed_venv/bin/activate
+cd python
+python 00_verificar_entorno.py
+python 05_yolo_ubicacion_3d.py
+```
+
+## Plataforma de referencia
+
+El tutorial está escrito y probado conceptualmente para:
+
+- **Ubuntu 22.04 o 24.04 LTS** (x86_64) — es la plataforma principal.
+- GPU NVIDIA de escritorio/laptop. Las versiones recientes del ZED SDK piden **Compute Capability 7.5 o superior** (Turing / RTX 20xx en adelante). Revisa el capítulo 0.
+- Windows 10/11: ver el [anexo](docs/anexo_windows.md).
+- Jetson (Orin, etc.): el flujo es distinto (JetPack ya trae driver y CUDA); se mencionan diferencias puntuales.
+
+> ⚠️ Las versiones de software cambian seguido. Donde aparezca un número de versión (ej. `cuda 12.8`, `SDK 5.x`) tómalo como **ejemplo**: la regla es *usar la versión de CUDA que indique el nombre del instalador del ZED SDK que descargues*.
+
+## Roadmap
+
+- [x] Driver NVIDIA, CUDA, ZED SDK
+- [x] Herramientas de Stereolabs y calibración
+- [x] API de Python
+- [x] YOLO (Ultralytics) + OpenCV con posición 3D
+- [ ] **ROS 2** (`zed-ros2-wrapper`, tópicos, RViz2, nodo YOLO en ROS 2)
+- [ ] Exportar YOLO a TensorRT para más FPS
+- [ ] Entrenar YOLO con tus propias clases
+
+## Licencia
+
+MIT — ver [LICENSE](LICENSE). ZED, ZED SDK y ZED 2i son marcas de Stereolabs; este repositorio no es oficial.
