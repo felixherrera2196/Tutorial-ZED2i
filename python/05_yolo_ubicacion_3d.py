@@ -24,7 +24,7 @@ import numpy as np
 import pyzed.sl as sl
 from ultralytics import YOLO
 
-from zed_comun import abrir_camara, argumentos_base, es_fin_de_svo
+from zed_comun import abrir_camara, crear_runtime, argumentos_base, es_fin_de_svo
 
 
 # --------------------------------------------------------------------------------------
@@ -106,7 +106,7 @@ def main():
 
     # 1) Cámara -----------------------------------------------------------------------
     zed = abrir_camara(args)
-    runtime = sl.RuntimeParameters()
+    runtime = crear_runtime(args)
     img_zed = sl.Mat()
     nube_zed = sl.Mat()
 

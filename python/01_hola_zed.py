@@ -9,7 +9,7 @@ import math
 
 import pyzed.sl as sl
 
-from zed_comun import abrir_camara, argumentos_base, es_fin_de_svo
+from zed_comun import abrir_camara, crear_runtime, argumentos_base, es_fin_de_svo
 
 
 def imprimir_info(zed: sl.Camera):
@@ -44,7 +44,7 @@ def main():
     zed = abrir_camara(args)
     imprimir_info(zed)
 
-    runtime = sl.RuntimeParameters()
+    runtime = crear_runtime(args)
     nube = sl.Mat()
     print("\n=== Capturando 50 cuadros ===")
     for i in range(50):

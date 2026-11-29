@@ -59,7 +59,7 @@ Salida esperada (las versiones variarán):
 [OK] Python 3.10.12
 [OK] numpy 1.26.4
 [OK] OpenCV 4.10.0
-[OK] pyzed importado — ZED SDK 5.x.x
+[OK] pyzed importado — ZED SDK 5.5.1
 [OK] PyTorch 2.x  — CUDA disponible: True — GPU: NVIDIA GeForce RTX 3060
 [OK] Ultralytics 8.x
 [OK] Cámara ZED detectada: ZED2i  S/N 12345678
@@ -126,7 +126,7 @@ Se puede cambiar, por ejemplo a la convención de ROS (`RIGHT_HANDED_Z_UP_X_FWD`
 
 ## 6.4 Los ejemplos de este repositorio
 
-Todos aceptan `--svo archivo.svo2` para usar una grabación en lugar de la cámara en vivo, y `--resolucion` (`HD2K`, `HD1080`, `HD720`, `VGA`). Usa `-h` para ver todas las opciones.
+Todos aceptan `--svo archivo.svo2` para usar una grabación en lugar de la cámara en vivo, y `--resolucion` (`HD2K`, `HD1080`, `HD720`, `VGA`). También `--confianza N` (1–100, por defecto 95) para el filtro de profundidad: con poca luz puedes probar `--confianza 100` (menos huecos, más ruido). Usa `-h` para ver todas las opciones.
 
 ### `01_hola_zed.py` — información de la cámara
 

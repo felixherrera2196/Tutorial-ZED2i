@@ -22,7 +22,7 @@ import numpy as np
 import pyzed.sl as sl
 from ultralytics import YOLO
 
-from zed_comun import abrir_camara, argumentos_base, es_fin_de_svo
+from zed_comun import abrir_camara, crear_runtime, argumentos_base, es_fin_de_svo
 
 
 def cajas_yolo_a_zed(resultado):
@@ -77,7 +77,7 @@ def main():
         zed.close()
         return
 
-    runtime = sl.RuntimeParameters()
+    runtime = crear_runtime(args)
     runtime.measure3D_reference_frame = (sl.REFERENCE_FRAME.WORLD if args.marco == "mundo"
                                          else sl.REFERENCE_FRAME.CAMERA)
 

@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 # Instala el CUDA Toolkit (sin tocar el driver) desde el repositorio oficial de NVIDIA.
-# Este proyecto usa CUDA 13. Usa el número exacto que indique el nombre del instalador
-# del ZED SDK (…_cuda13.X_…).
-# Uso: bash scripts/02_instalar_cuda.sh 13.X     (ej. 13.0)
+# Este proyecto usa CUDA 13 (instalador del ZED SDK: ZED_SDK_Ubuntu24_cuda13.0_tensorrt10.13_v5.5.1.zstd.run).
+# Uso: bash scripts/02_instalar_cuda.sh 13.0
 
 set -euo pipefail
 
@@ -17,7 +16,7 @@ PAQUETE="cuda-toolkit-${VERSION/./-}"   # cuda-toolkit-13-0
 
 if [[ "$VERSION" != 13.* ]]; then
   echo "ERROR: este proyecto usa CUDA 13 (recibí ${VERSION})."
-  echo "Descarga el instalador del ZED SDK 'Ubuntu 24 / CUDA 13 / TensorRT 11' y usa su número 13.X."
+  echo "Usa: bash $0 13.0   (instalador del ZED SDK: ZED_SDK_Ubuntu24_cuda13.0_tensorrt10.13_v5.5.1.zstd.run)"
   exit 1
 fi
 

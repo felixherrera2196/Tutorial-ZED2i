@@ -55,9 +55,9 @@ Dos soluciones (detalle en el [capítulo 1.6](01_driver_nvidia.md#16-laptops-con
 
 - **B — Siempre NVIDIA:** `sudo prime-select nvidia && sudo reboot` (para volver: `sudo prime-select on-demand && sudo reboot`).
 
-### Las herramientas de Stereolabs se ven en negro o se cierran al abrir
+### Las herramientas de Stereolabs se ven en negro, se cierran al abrir o **parpadean**
 
-Misma causa que el punto anterior (OpenGL en la gráfica integrada). Ábrelas con `nvrun` o usa la forma B.
+Misma causa que el punto anterior (OpenGL en la gráfica integrada). Ábrelas con `nvrun`. Si **con `nvrun` la ventana parpadea** (cuadros negros intermitentes, típico en ZED_Explorer), `__GL_SYNC_TO_VBLANK=1` no lo arregla: usa la forma B (`sudo prime-select nvidia && sudo reboot`) mientras trabajes con las herramientas, y regresa a `on-demand` después.
 
 ### Pantalla negra tras instalar el driver
 
@@ -65,13 +65,27 @@ Arranca en modo recuperación (mantén `Shift`/`Esc` en el arranque) → *root s
 
 ## CUDA
 
-### `nvcc: command not found`
+### `nvcc: command not found` (y la terminal sugiere `apt install nvidia-cuda-toolkit`)
+
+**No instales `nvidia-cuda-toolkit`**: es el CUDA viejo de Ubuntu. Lo que falta es agregar CUDA al `PATH` (capítulo 3, paso 5):
+
+```bash
+echo 'export PATH=/usr/local/cuda/bin:$PATH' >> ~/.bashrc
+echo 'export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH' >> ~/.bashrc
+source ~/.bashrc
+```
+
+### `ZED_Diagnostic` dice `CUDA version: V13.5` (o distinta a la del instalador)
+
+Normal: el instalador del SDK instala la versión 13.x más reciente del repositorio de NVIDIA. Funciona bien aunque `nvidia-smi` muestre una "CUDA Version" un poco menor (ej. 13.2), porque el ZED SDK usa directamente la librería del driver.
+
+### Otras causas de `nvcc: command not found`
 
 Falta el PATH (capítulo 2.2, paso 4) o solo instalaste el driver. `ls /usr/local/ | grep cuda`.
 
 ### El instalador del ZED SDK dice que no encuentra CUDA o que la versión no coincide
 
-La versión de CUDA instalada debe coincidir con la del nombre del instalador (`..._cuda13.X_...`). Instala esa versión (`sudo apt install cuda-toolkit-13-X`) o deja que el instalador la instale. **No cambies a un instalador de CUDA 12**: el proyecto usa CUDA 13 + TensorRT 11.
+Necesitas CUDA 13. Deja que el instalador lo instale o instálalo con `sudo apt install cuda-toolkit-13-0` (capítulo 2). **No cambies a un instalador de CUDA 12**: el proyecto usa ZED SDK 5.5.1 + CUDA 13 + TensorRT 10.
 
 ### `CUDA driver version is insufficient for CUDA runtime version`
 
@@ -110,16 +124,23 @@ Demasiados dispositivos en el mismo controlador USB. Conecta la cámara a otro p
 
 ## Profundidad
 
+### Profundidad casi vacía (solo bordes) o llena de "ruido arcoíris" aunque haya buena luz
+
+Revisa la versión del SDK (abajo a la derecha en ZED Depth Viewer, o `ZED_Diagnostic -c | head -5`). **Si es 5.6.x, ese es el problema**: instala encima el **5.5.1** (`ZED_SDK_Ubuntu24_cuda13.0_tensorrt10.13_v5.5.1.zstd.run`) desde <https://www.stereolabs.com/en-mx/developers/release/5.5>. No hace falta desinstalar. Ver la comparación en el [capítulo 3.1](03_zed_sdk.md#31-descargar-la-versión-correcta-551).
+
+Antes de concluir eso, descarta lo básico: escena con poca luz o pared lisa (ver el punto siguiente) y archivo de calibración (`ls /usr/local/zed/settings/`).
+
 ### La primera ejecución con `NEURAL` tarda muchísimo
 
 Normal: el SDK optimiza el modelo de IA para tu GPU (una vez por modelo/GPU). Hazlo con anticipación desde `ZED_Diagnostic` (sección *AI models*).
 
 ### Profundidad con muchos huecos o ruidosa
 
-- Escena con poca textura o poca luz → mejora iluminación.
+- **Escena difícil**: de noche con un solo foco, o apuntando a una **pared lisa de un color** o al techo. La cámara estéreo compara detalles entre la imagen izquierda y la derecha: sin luz o sin textura no hay qué comparar. Prueba con buena luz y objetos a 1–3 m antes de cambiar ajustes.
+- Si aparece `Self-calibration was skipped due to low texture`, es la misma causa: vuelve a abrir la cámara apuntando a una escena con detalle.
 - Lentes sucios → límpialos con paño de microfibra.
 - Prueba `NEURAL` o `NEURAL_PLUS`.
-- Ajusta `confidence_threshold` (más alto = menos ruido, más huecos).
+- Ajusta `confidence_threshold` (1–100, por defecto 95): **más bajo** = filtra más (menos ruido, más huecos); **más alto** (hasta 100) = filtra menos (menos huecos, más ruido).
 - Objeto más cerca que la distancia mínima (~0.3 m).
 
 ### Distancias sistemáticamente erróneas

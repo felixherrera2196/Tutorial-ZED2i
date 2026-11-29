@@ -8,6 +8,7 @@ Todos los scripts aceptan:
   --profundidad M      NEURAL_LIGHT | NEURAL | NEURAL_PLUS | PERFORMANCE | QUALITY | ULTRA | NONE
   --sistema S          imagen (X der, Y abajo, Z adelante) | ros (X adelante, Y izq, Z arriba)
   --serial N           abrir una cámara concreta por número de serie
+  --confianza N        umbral de confianza de profundidad 1-100 (por defecto 95; con poca luz prueba 100)
 """
 
 import argparse
@@ -62,6 +63,10 @@ def argumentos_base(descripcion: str) -> argparse.ArgumentParser:
     p.add_argument("--min-dist", type=float, default=0.3, help="Distancia mínima de profundidad (m)")
     p.add_argument("--max-dist", type=float, default=20.0, help="Distancia máxima de profundidad (m)")
     p.add_argument("--serial", type=int, default=None, help="Número de serie de la cámara a abrir")
+    p.add_argument("--confianza", type=int, default=95,
+                   help="Umbral de confianza de profundidad 1-100 (más alto = menos huecos, más ruido)")
+    p.add_argument("--confianza-textura", type=int, default=100,
+                   help="Umbral de confianza por textura 1-100")
     return p
 
 
@@ -102,6 +107,14 @@ def abrir_camara(args, init=None) -> "sl.Camera":
     print(f"[OK] {info.camera_model}  S/N {info.serial_number}  "
           f"{res.width}x{res.height} @ {info.camera_configuration.fps:.0f} fps")
     return zed
+
+
+def crear_runtime(args) -> "sl.RuntimeParameters":
+    """Parámetros por cuadro, con los umbrales de confianza elegidos en la línea de comandos."""
+    runtime = sl.RuntimeParameters()
+    runtime.confidence_threshold = getattr(args, "confianza", 95)
+    runtime.texture_confidence_threshold = getattr(args, "confianza_textura", 100)
+    return runtime
 
 
 def es_fin_de_svo(err) -> bool:

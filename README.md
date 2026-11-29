@@ -69,8 +69,8 @@ git clone https://github.com/felixherrera2196/Tutorial-ZED2i.git && cd Tutorial-
 
 bash scripts/00_verificar_sistema.sh          # ¿qué tengo instalado?
 bash scripts/01_instalar_driver_nvidia.sh     # driver (reinicia después)
-bash scripts/02_instalar_cuda.sh 13.X         # opcional: el instalador del ZED SDK puede instalar CUDA 13 por ti
-bash scripts/03_instalar_zed_sdk.sh ~/Descargas/ZED_SDK_Ubuntu*.zstd.run
+bash scripts/02_instalar_cuda.sh 13.0         # opcional: el instalador del ZED SDK puede instalar CUDA 13 por ti
+bash scripts/03_instalar_zed_sdk.sh ~/Descargas/ZED_SDK_Ubuntu24_cuda13.0_tensorrt10.13_v5.5.1.zstd.run
 bash scripts/04_crear_entorno_python.sh       # venv + pyzed + ultralytics + opencv
 bash scripts/05_crear_alias_nvrun.sh          # solo laptops con 2 GPUs: atajo "nvrun" (cap. 1.6)
 
@@ -103,11 +103,13 @@ Este tutorial existe para que **cualquier persona pueda recrear exactamente el m
 | Sistema operativo | **Ubuntu 24.04 LTS** (x86_64) |
 | Driver NVIDIA | **580 o superior** (`nvidia-smi` debe mostrar "CUDA Version: 13.x") |
 | CUDA | **13** |
-| TensorRT | **11** |
-| ZED SDK | **5.6** o más nuevo, instalador **"Ubuntu 24 — CUDA 13 — TensorRT 11"** |
+| TensorRT | **10** (10.13) |
+| ZED SDK | **5.5.1** — instalador `ZED_SDK_Ubuntu24_cuda13.0_tensorrt10.13_v5.5.1.zstd.run` desde <https://www.stereolabs.com/en-mx/developers/release/5.5> |
 | GPU | NVIDIA con **Compute Capability ≥ 7.5** (RTX 20xx o más nueva) |
 
-> ⚠️ En la página de descargas de Stereolabs aparecen también instaladores para **CUDA 12** y para **TensorRT 10**. **No los uses**: el proyecto está estandarizado en **CUDA 13 + TensorRT 11** para que todo lo que se desarrolle aquí sea compatible con la plataforma final. Si tienes CUDA 12 instalado de antes, no pasa nada: el instalador de CUDA 13 convive con él (ver capítulo 2).
+> ⚠️ **NO uses el ZED SDK 5.6** (el que aparece primero en la página principal de descargas). En nuestras pruebas, con la misma laptop (RTX 4060), la misma cámara, la misma escena y los ajustes de fábrica, la **5.6 dio una profundidad casi vacía o llena de ruido**, mientras que la **5.5.1 la dio completa y estable**. Cambiar entre TensorRT 10 y 11 en la 5.6 no lo arregló. Detalles en el [capítulo 3](docs/03_zed_sdk.md#31-descargar-la-versión-correcta-551).
+>
+> Tampoco uses los instaladores de **CUDA 12**: el proyecto está estandarizado en **CUDA 13** para que todo lo que se desarrolle aquí sea compatible con la plataforma final. Si tienes CUDA 12 instalado de antes, no pasa nada: convive con CUDA 13 (ver capítulo 2).
 
 Windows 10/11: ver el [anexo](docs/anexo_windows.md) (solo como referencia; la plataforma oficial es Ubuntu 24.04).
 

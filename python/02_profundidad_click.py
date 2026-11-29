@@ -11,7 +11,7 @@ import cv2
 import numpy as np
 import pyzed.sl as sl
 
-from zed_comun import abrir_camara, argumentos_base, es_fin_de_svo
+from zed_comun import abrir_camara, crear_runtime, argumentos_base, es_fin_de_svo
 
 VENTANA = "ZED 2i - imagen | profundidad  (clic para medir, q para salir)"
 puntos = []  # píxeles (u, v) en la imagen izquierda
@@ -29,7 +29,7 @@ def main():
     args = argumentos_base("Mide distancias con el mouse").parse_args()
     zed = abrir_camara(args)
 
-    runtime = sl.RuntimeParameters()
+    runtime = crear_runtime(args)
     img_zed, prof_vis_zed, nube_zed = sl.Mat(), sl.Mat(), sl.Mat()
 
     res = zed.get_camera_information().camera_configuration.resolution

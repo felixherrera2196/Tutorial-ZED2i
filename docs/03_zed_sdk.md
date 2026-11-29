@@ -2,14 +2,36 @@
 
 El ZED SDK contiene las librerías que convierten las dos imágenes de la cámara en profundidad, nube de puntos, tracking de posición, mapeo y detección de objetos. También instala las **herramientas gráficas** (capítulo 4) y la **API de Python** (capítulo 6).
 
-## 3.1 Descargar
+## 3.1 Descargar la versión correcta (5.5.1)
 
-1. Entra a <https://www.stereolabs.com/developers/release>.
+> ⚠️ **Importante: usa el ZED SDK 5.5.1, NO el 5.6.** La página principal de descargas muestra la 5.6 primero; ignórala.
+
+**Paso a paso:**
+
+1. Entra a la página **de la versión 5.5**: <https://www.stereolabs.com/en-mx/developers/release/5.5>
+   (también se llega desde <https://www.stereolabs.com/en-mx/developers/release/archives> → "ZED SDK 5.5").
 2. Baja a la sección **Ubuntu 24**.
-3. Descarga la fila **CUDA 13 / TensorRT 11** (todas las filas se llaman igual, "ZED SDK for Ubuntu 24 5.x"; fíjate en las columnas de CUDA y TensorRT). Pesa varios cientos de MB.
-4. Revisa el nombre del archivo descargado: debe ser `ZED_SDK_Ubuntu24_cuda13...zstd.run`. Si dice `Ubuntu22` o `cuda12`, descargaste el equivocado.
+3. Descarga la fila **CUDA 13 / TensorRT 10** (todas las filas se llaman igual, "ZED SDK for Ubuntu 24 5.5"; fíjate en las columnas). Pesa ~1.5 GB.
+4. Revisa que el archivo se llame **exactamente**:
 
-> ⚠️ **No uses los instaladores de CUDA 12 ni TensorRT 10**, aunque también aparezcan para Ubuntu 24. La configuración oficial del proyecto es **CUDA 13 + TensorRT 11** (ver capítulo 2).
+   ```
+   ZED_SDK_Ubuntu24_cuda13.0_tensorrt10.13_v5.5.1.zstd.run
+   ```
+
+   Si dice `v5.6`, `tensorrt11`, `cuda12` o `Ubuntu22`, descargaste el equivocado.
+
+### ¿Por qué no la 5.6?
+
+Lo comprobamos con una prueba controlada: **misma laptop (RTX 4060 Laptop, driver 595), misma ZED 2i, misma escena, misma luz, ajustes de fábrica**:
+
+| ZED SDK | TensorRT | Resultado en ZED Depth Viewer (modo NEURAL, confidence 95) |
+|---------|----------|-------------------------------------------------------------|
+| 5.6.0 | 11 | ❌ Mapa casi vacío (solo bordes sueltos) |
+| 5.6.0 | 10.13 | ❌ Igual de mal |
+| 5.6.0 (confidence 100) | 10/11 | ❌ Aparece profundidad pero con mucho "ruido arcoíris" e inestable |
+| **5.5.1** | **10.13** | ✅ **Mapa completo, suave y estable; nube de puntos correcta** |
+
+La calibración de fábrica, el USB 3, CUDA y la cámara estaban bien en todos los casos: lo único que cambió fue la versión del SDK. Si en el futuro Stereolabs publica una versión que corrija esto, se puede volver a probar con el mismo procedimiento.
 
 ## 3.2 Instalar paso a paso
 
@@ -24,13 +46,13 @@ sudo apt -y install zstd python3-pip python3-venv
 
 ```bash
 cd ~/Descargas            # o ~/Downloads
-chmod +x ZED_SDK_Ubuntu*.zstd.run
+chmod +x ZED_SDK_Ubuntu24_cuda13.0_tensorrt10.13_v5.5.1.zstd.run
 ```
 
 **Paso 3.** Ejecútalo **como usuario normal, SIN `sudo`** (te pedirá la contraseña cuando la necesite):
 
 ```bash
-./ZED_SDK_Ubuntu*.zstd.run
+./ZED_SDK_Ubuntu24_cuda13.0_tensorrt10.13_v5.5.1.zstd.run
 ```
 
 **Paso 4.** Responde las preguntas:
@@ -39,7 +61,7 @@ chmod +x ZED_SDK_Ubuntu*.zstd.run
 |-------------------|-----------------------|---------|
 | Licencia | `q` para salir del texto, luego `y` | Aceptar |
 | Instalar dependencias | `y` | Librerías del sistema que necesita |
-| Instalar CUDA (si no lo detecta) | `y` (opción A del cap. 2) | Instala CUDA 13, la versión exacta de este instalador. No toca tu driver si ya es 580+ |
+| Instalar CUDA (si no lo detecta) | `y` (opción A del cap. 2) | Instala CUDA 13 (puede quedar 13.x más nueva, es normal). No toca tu driver si ya es 580+ |
 | AI module (Object Detection / Neural Depth) | `y` | Necesario para `DEPTH_MODE.NEURAL` y detección nativa |
 | Optimizar modelos de IA ahora | `n` (o `y` si tienes tiempo) | Tarda; se puede hacer después |
 | Samples | `y` | Ejemplos oficiales en `/usr/local/zed/samples` |
@@ -48,7 +70,18 @@ chmod +x ZED_SDK_Ubuntu*.zstd.run
 
 > Si ya respondiste `y` a la Python API no pasa nada: quedó en el Python del sistema. Igual la instalaremos también en el venv.
 
-**Paso 5.** **Reinicia** la computadora (necesario para que se apliquen las reglas *udev* de la cámara y los sensores).
+**Paso 5.** Agrega CUDA al `PATH` (el instalador no lo hace):
+
+```bash
+echo 'export PATH=/usr/local/cuda/bin:$PATH' >> ~/.bashrc
+echo 'export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH' >> ~/.bashrc
+source ~/.bashrc
+nvcc --version | tail -2      # debe decir release 13.x
+```
+
+> Si `nvcc` no se encuentra y la terminal sugiere `sudo apt install nvidia-cuda-toolkit`, **no lo instales** (es el CUDA viejo de Ubuntu). Solo te faltaba este paso.
+
+**Paso 6.** **Reinicia** la computadora (necesario para que se apliquen las reglas *udev* de la cámara y los sensores).
 
 ```bash
 sudo reboot
@@ -57,7 +90,7 @@ sudo reboot
 **O con el script del repo:**
 
 ```bash
-bash scripts/03_instalar_zed_sdk.sh ~/Descargas/ZED_SDK_Ubuntu24_cuda13*.zstd.run
+bash scripts/03_instalar_zed_sdk.sh ~/Descargas/ZED_SDK_Ubuntu24_cuda13.0_tensorrt10.13_v5.5.1.zstd.run
 ```
 
 ### Modo silencioso (servidores / instalación repetible)
@@ -138,7 +171,7 @@ Si algo falla, presiona **Save** para exportar el reporte JSON (útil para pedir
 
 ## 3.6 Actualizar o desinstalar
 
-- **Actualizar / bajar de versión:** corre el nuevo instalador encima; reemplaza el anterior. Después **reinstala `pyzed`** (cap. 6), porque debe coincidir con la versión del SDK.
+- **Actualizar / bajar de versión:** corre el otro instalador encima; reemplaza el anterior sin desinstalar (así pasamos de 5.6 a 5.5.1). La calibración `SNxxxx.conf` se conserva y los modelos de IA se vuelven a optimizar la primera vez. Después **reinstala `pyzed`** (cap. 6), porque debe coincidir con la versión del SDK.
 - **Desinstalar:**
 
   ```bash
@@ -146,7 +179,7 @@ Si algo falla, presiona **Save** para exportar el reporte JSON (útil para pedir
   python3 -m pip uninstall pyzed
   ```
 
-  CUDA no se borra; si quieres quitarlo: `sudo apt remove --purge "cuda-toolkit-13-X"`.
+  CUDA no se borra; si quieres quitarlo: `sudo apt remove --purge "cuda-toolkit-13-*"`.
 
 ---
 

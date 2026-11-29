@@ -34,7 +34,7 @@ Revisa siempre la página de [especificaciones recomendadas](https://www.stereol
 
 ## 0.3 Sistema operativo
 
-- **Ubuntu 24.04 LTS** de 64 bits. Es la versión **oficial del proyecto**: toda la configuración (CUDA 13 + TensorRT 11) está definida para 24.04. No uses 22.04 ni otra distribución.
+- **Ubuntu 24.04 LTS** de 64 bits. Es la versión **oficial del proyecto**: toda la configuración (ZED SDK 5.5.1 + CUDA 13 + TensorRT 10) está definida y probada en 24.04. No uses 22.04 ni otra distribución.
 - Kernel genérico de Ubuntu (evita kernels personalizados; complican el driver NVIDIA).
 - Usuario con permisos `sudo`.
 - Conexión a internet (para drivers, CUDA, SDK y para que el SDK descargue la **calibración de fábrica** la primera vez que conectas la cámara).

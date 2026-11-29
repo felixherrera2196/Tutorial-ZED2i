@@ -15,7 +15,7 @@ Todas están en `/usr/local/zed/tools/` y se abren desde la terminal por su nomb
 | ZED Calibration | `ZED_Calibration` | Recalibrar (ver capítulo 5) |
 | ZED360 | `ZED360` | Calibrar sistemas de varias cámaras (Fusion) — no lo necesitas con una sola |
 
-> 💻 **Laptops con dos GPUs (modo `on-demand`):** estas herramientas usan OpenGL. Si fallan, se ven en negro o `ZED_Diagnostic` dice `OpenGL default GPU appears incorrect`, ábrelas con el atajo `nvrun` (ej. `nvrun ZED_Depth_Viewer`) o cambia a `prime-select nvidia`. Si aún no tienes el atajo, créalo una vez con:
+> 💻 **Laptops con dos GPUs (modo `on-demand`):** estas herramientas usan OpenGL. Si fallan, se ven en negro o `ZED_Diagnostic` dice `OpenGL default GPU appears incorrect`, ábrelas con el atajo `nvrun` (ej. `nvrun ZED_Depth_Viewer`) o cambia a `prime-select nvidia`. **Si con `nvrun` la ventana parpadea** (pasa con ZED_Explorer en algunas laptops), usa `sudo prime-select nvidia && sudo reboot` mientras uses estas herramientas. Si aún no tienes el atajo, créalo una vez con:
 >
 > ```bash
 > echo "alias nvrun='__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia'" >> ~/.bashrc
@@ -72,8 +72,9 @@ También puedes grabar con el script `python/04_grabar_svo.py` (capítulo 6).
 
    La **primera vez** que uses un modo `NEURAL*` el SDK *optimiza el modelo* para tu GPU (puede tardar varios minutos). Es normal; solo pasa una vez por modelo y GPU.
 
-4. Ajusta el **umbral de confianza** (*confidence*): más bajo = menos agujeros pero más ruido.
-5. Pasa el mouse sobre la imagen: verás la **distancia en ese píxel**. Pon algo a una distancia conocida (mídela con cinta) y compara: es tu primera validación de calibración.
+4. Ajusta el **umbral de confianza** (*confidence*, 1–100, por defecto 95): **más alto** (hasta 100) = menos agujeros pero más ruido; **más bajo** = menos ruido pero más agujeros.
+5. **Usa los ajustes de fábrica** (modo NEURAL, CONFIDENCE 95, STABILIZATION 30) y apunta a **objetos con detalle a 1–3 m con buena luz**. Una pared lisa, el techo o un cuarto de noche con un solo foco dan huecos aunque todo esté bien. Con el SDK 5.5.1 y buena escena, el mapa debe salir **completo y suave** (los objetos cercanos de un color, el fondo de otro). Si sale casi vacío o con "ruido arcoíris" en una buena escena, revisa que no tengas el SDK 5.6 ([capítulo 3.1](03_zed_sdk.md#31-descargar-la-versión-correcta-551)).
+6. Pasa el mouse sobre la imagen: verás la **distancia en ese píxel**. Pon algo a una distancia conocida (mídela con cinta) y compara: es tu primera validación de calibración.
 
 ## 4.3 ZED Sensor Viewer — ¿funcionan los sensores?
 

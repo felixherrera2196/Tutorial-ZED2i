@@ -107,6 +107,12 @@ if [ -d /usr/local/zed ]; then
     [ -n "$MA" ] && VER="${MA}.${MI}.${PA}"
   fi
   ok "Instalado en /usr/local/zed ${VER:+(v$VER)}"
+  case "$VER" in
+    5.5.*) ok "Versión 5.5.x (la oficial del proyecto)";;
+    5.6.*) mal "ZED SDK ${VER}: la 5.6 dio profundidad defectuosa → instala encima la 5.5.1 (capítulo 3.1)";;
+    "") ;;
+    *) aviso "ZED SDK ${VER}: el proyecto usa la 5.5.1 (capítulo 3.1)";;
+  esac
   echo "         Herramientas: $(ls /usr/local/zed/tools 2>/dev/null | tr '\n' ' ')"
   if ls /usr/local/zed/settings/SN*.conf >/dev/null 2>&1; then
     ok "Calibración: $(ls /usr/local/zed/settings/SN*.conf | xargs -n1 basename | tr '\n' ' ')"
