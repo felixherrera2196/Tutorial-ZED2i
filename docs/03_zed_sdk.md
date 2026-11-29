@@ -110,7 +110,16 @@ ZED_Diagnostic
 > __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia ZED_Diagnostic
 > ```
 >
-> Para dejar un atajo (`nvrun`) o usar siempre la NVIDIA, ve al [capítulo 1.6](01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia).
+>
+> Para no escribir eso cada vez, crea **una sola vez** el atajo `nvrun`:
+>
+> ```bash
+> echo "alias nvrun='__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia'" >> ~/.bashrc
+> source ~/.bashrc
+> nvrun ZED_Diagnostic
+> ```
+>
+> (o `bash scripts/05_crear_alias_nvrun.sh`). Para usar siempre la NVIDIA en lugar del atajo, ve al [capítulo 1.6](01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia).
 
 Presiona **Start**. Revisa que salgan en verde:
 

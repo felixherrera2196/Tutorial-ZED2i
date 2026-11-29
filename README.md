@@ -48,7 +48,8 @@ Tutorial-ZED2i/
 │   ├── 01_instalar_driver_nvidia.sh
 │   ├── 02_instalar_cuda.sh
 │   ├── 03_instalar_zed_sdk.sh
-│   └── 04_crear_entorno_python.sh
+│   ├── 04_crear_entorno_python.sh
+│   └── 05_crear_alias_nvrun.sh   ← atajo nvrun para laptops con gráficos híbridos
 └── python/                    ← ejemplos en Python
     ├── requirements.txt
     ├── zed_comun.py           ← funciones compartidas (abrir cámara, args, etc.)
@@ -71,12 +72,27 @@ bash scripts/01_instalar_driver_nvidia.sh     # driver (reinicia después)
 bash scripts/02_instalar_cuda.sh 13.X         # opcional: el instalador del ZED SDK puede instalar CUDA 13 por ti
 bash scripts/03_instalar_zed_sdk.sh ~/Descargas/ZED_SDK_Ubuntu*.zstd.run
 bash scripts/04_crear_entorno_python.sh       # venv + pyzed + ultralytics + opencv
+bash scripts/05_crear_alias_nvrun.sh          # solo laptops con 2 GPUs: atajo "nvrun" (cap. 1.6)
 
 source ~/zed_venv/bin/activate
 cd python
 python 00_verificar_entorno.py
 python 05_yolo_ubicacion_3d.py
 ```
+
+## 💻 ¿Laptop con dos GPUs (Intel/AMD + NVIDIA)?
+
+Si `ZED_Diagnostic` dice `Errors occurred` / `OpenGL default GPU appears incorrect`, tu instalación está bien: las herramientas gráficas están usando la gráfica integrada. Crea una vez el atajo `nvrun` y ábrelas con él:
+
+```bash
+echo "alias nvrun='__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia'" >> ~/.bashrc
+source ~/.bashrc
+
+nvrun ZED_Diagnostic
+nvrun ZED_Depth_Viewer
+```
+
+Así conservas la batería (modo `on-demand`). La alternativa de usar siempre la NVIDIA (`sudo prime-select nvidia`) y todos los detalles están en el [capítulo 1.6](docs/01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia).
 
 ## Configuración oficial del proyecto (no la cambies)
 

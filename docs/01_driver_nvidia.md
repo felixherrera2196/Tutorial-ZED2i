@@ -146,11 +146,26 @@ __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia ZED_Diagnostic
 
 Si así sale sin errores, tu instalación está bien.
 
-**Paso A.2** — Crear un atajo para no escribir las variables cada vez. Agrega un alias a `~/.bashrc`:
+**Paso A.2** — Crear el atajo **`nvrun`** para no escribir las variables cada vez. Se hace **una sola vez** y queda guardado en `~/.bashrc` (todas las terminales nuevas lo tendrán).
+
+Opción 1, con el script del repo (no lo duplica si ya existe):
+
+```bash
+bash scripts/05_crear_alias_nvrun.sh
+source ~/.bashrc
+```
+
+Opción 2, a mano:
 
 ```bash
 echo "alias nvrun='__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia'" >> ~/.bashrc
 source ~/.bashrc
+```
+
+Verifica que exista:
+
+```bash
+type nvrun     # debe decir: nvrun is aliased to `__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia'
 ```
 
 **Paso A.3** — Usarlo con cualquier herramienta:

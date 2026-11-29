@@ -41,9 +41,17 @@ Dos soluciones (detalle en el [capítulo 1.6](01_driver_nvidia.md#16-laptops-con
 
   ```bash
   __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia ZED_Diagnostic
-  # o, con el alias del capítulo 1.6:
-  nvrun ZED_Diagnostic
   ```
+
+  Atajo para no escribirlo cada vez (se crea una sola vez):
+
+  ```bash
+  echo "alias nvrun='__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia'" >> ~/.bashrc
+  source ~/.bashrc
+  nvrun ZED_Diagnostic      # nvrun ZED_Explorer, nvrun ZED_Depth_Viewer, ...
+  ```
+
+  (o `bash scripts/05_crear_alias_nvrun.sh`)
 
 - **B — Siempre NVIDIA:** `sudo prime-select nvidia && sudo reboot` (para volver: `sudo prime-select on-demand && sudo reboot`).
 
