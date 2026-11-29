@@ -31,6 +31,8 @@ Lo comprobamos con una prueba controlada: **misma laptop (RTX 4060 Laptop, drive
 | 5.6.0 (confidence 100) | 10/11 | ❌ Aparece profundidad pero con mucho "ruido arcoíris" e inestable |
 | **5.5.1** | **10.13** | ✅ **Mapa completo, suave y estable; nube de puntos correcta** |
 
+> 🤖 **¿Jetson Thor?** No uses este instalador: en el robot se usa el ZED SDK 5.5 para **JetPack 7.2 (L4T 39.2)**. Ver [capítulo 9](09_jetson_thor.md).
+
 La calibración de fábrica, el USB 3, CUDA y la cámara estaban bien en todos los casos: lo único que cambió fue la versión del SDK. Si en el futuro Stereolabs publica una versión que corrija esto, se puede volver a probar con el mismo procedimiento.
 
 ## 3.2 Instalar paso a paso

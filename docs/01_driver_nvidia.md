@@ -185,7 +185,15 @@ Comprobación (debe decir NVIDIA):
 nvrun glxinfo | grep "OpenGL vendor"
 ```
 
-> ⚠️ **Limitación conocida de la forma A:** en nuestra laptop (ASUS ROG, RTX 4060, Ubuntu 24.04 en Xorg), `nvrun ZED_Diagnostic` funcionó bien, pero **`nvrun ZED_Explorer` hacía parpadear la ventana** (cuadros negros intermitentes; era imposible tomar una captura). Agregar `__GL_SYNC_TO_VBLANK=1` **no** lo arregló. Con la **forma B** el parpadeo desapareció por completo. Si te pasa lo mismo: usa la forma B mientras trabajes con las herramientas gráficas de Stereolabs y regresa a `on-demand` cuando quieras ahorrar batería.
+> ✅ **Probado en nuestra laptop** (ASUS ROG, RTX 4060, Ubuntu 24.04 en Xorg):
+>
+> | Herramienta | Con `nvrun` (forma A) |
+> |-------------|------------------------|
+> | `nvrun ZED_Diagnostic` | ✅ Funciona |
+> | `nvrun ZED_Depth_Viewer` | ✅ Funciona — **úsalo así**, el atajo sirve |
+> | `nvrun ZED_Explorer` | ⚠️ La ventana parpadea (cuadros negros intermitentes) |
+>
+> Para **ZED_Explorer** agregar `__GL_SYNC_TO_VBLANK=1` **no** lo arregló; con la **forma B** el parpadeo desaparece. Recomendación: usa `nvrun` para todo, y solo si necesitas ZED_Explorer (o alguna herramienta parpadea) cambia temporalmente a la forma B y luego regresa a `on-demand` para ahorrar batería.
 
 > Los scripts de Python del tutorial **no necesitan** `nvrun`: usan CUDA (siempre NVIDIA) y las ventanas de OpenCV no dependen de OpenGL. Si algún día una ventana de un script se ve en negro, puedes correrlo igual: `nvrun python 05_yolo_ubicacion_3d.py`.
 
@@ -220,7 +228,7 @@ sudo reboot
 |---|---|---|
 | Batería | ✅ Dura más | ❌ Dura menos |
 | Comodidad | Hay que anteponer `nvrun` a las herramientas | Todo funciona directo |
-| Herramientas de Stereolabs | ZED_Diagnostic OK; **ZED_Explorer puede parpadear** | ✅ Sin parpadeo |
+| Herramientas de Stereolabs | ✅ Diagnostic y Depth Viewer; ⚠️ ZED_Explorer puede parpadear | ✅ Todas sin parpadeo |
 | Cambia el sistema | No | Sí (requiere reiniciar) |
 | CUDA / Python / YOLO | Funciona igual | Funciona igual |
 

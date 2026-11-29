@@ -35,6 +35,7 @@ Síguelo **en orden**; cada capítulo termina con una verificación para que sep
 | 6 | [API de Python](docs/06_python_api.md) | Entorno virtual, `pyzed`, primeros scripts |
 | 7 | [YOLO + ubicación 3D](docs/07_yolo_ubicacion_3d.md) | Ultralytics + OpenCV + nube de puntos |
 | 8 | [Solución de problemas](docs/08_solucion_problemas.md) | Errores comunes y cómo arreglarlos |
+| 9 | [Pasar a la Jetson Thor (robot)](docs/09_jetson_thor.md) | JetPack 7.2, ZED SDK 5.5 para L4T 39.2, PyTorch en Jetson |
 | A | [Anexo: Windows](docs/anexo_windows.md) | Mismo flujo resumido para Windows |
 
 ## Estructura del repositorio
@@ -92,6 +93,8 @@ nvrun ZED_Diagnostic
 nvrun ZED_Depth_Viewer
 ```
 
+> Con `nvrun` funcionan ZED_Diagnostic y ZED_Depth_Viewer. ZED_Explorer puede parpadear: para esa usa temporalmente `sudo prime-select nvidia`.
+
 Así conservas la batería (modo `on-demand`). La alternativa de usar siempre la NVIDIA (`sudo prime-select nvidia`) y todos los detalles están en el [capítulo 1.6](docs/01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia).
 
 ## Configuración oficial del proyecto (no la cambies)
@@ -111,6 +114,8 @@ Este tutorial existe para que **cualquier persona pueda recrear exactamente el m
 >
 > Tampoco uses los instaladores de **CUDA 12**: el proyecto está estandarizado en **CUDA 13** para que todo lo que se desarrolle aquí sea compatible con la plataforma final. Si tienes CUDA 12 instalado de antes, no pasa nada: convive con CUDA 13 (ver capítulo 2).
 
+**¿Vas a pasar el proyecto a la Jetson Thor del robot?** Ahí no se instala driver ni CUDA (vienen con **JetPack 7.2**) y se usa el ZED SDK **5.5 para L4T 39.2**. Todo en el [capítulo 9](docs/09_jetson_thor.md).
+
 Windows 10/11: ver el [anexo](docs/anexo_windows.md) (solo como referencia; la plataforma oficial es Ubuntu 24.04).
 
 ## Roadmap
@@ -119,6 +124,7 @@ Windows 10/11: ver el [anexo](docs/anexo_windows.md) (solo como referencia; la p
 - [x] Herramientas de Stereolabs y calibración
 - [x] API de Python
 - [x] YOLO (Ultralytics) + OpenCV con posición 3D
+- [x] Guía para pasar a la Jetson Thor (capítulo 9)
 - [ ] **ROS 2** (`zed-ros2-wrapper`, tópicos, RViz2, nodo YOLO en ROS 2)
 - [ ] Exportar YOLO a TensorRT para más FPS
 - [ ] Entrenar YOLO con tus propias clases

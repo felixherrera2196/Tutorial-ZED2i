@@ -57,7 +57,7 @@ Dos soluciones (detalle en el [capítulo 1.6](01_driver_nvidia.md#16-laptops-con
 
 ### Las herramientas de Stereolabs se ven en negro, se cierran al abrir o **parpadean**
 
-Misma causa que el punto anterior (OpenGL en la gráfica integrada). Ábrelas con `nvrun`. Si **con `nvrun` la ventana parpadea** (cuadros negros intermitentes, típico en ZED_Explorer), `__GL_SYNC_TO_VBLANK=1` no lo arregla: usa la forma B (`sudo prime-select nvidia && sudo reboot`) mientras trabajes con las herramientas, y regresa a `on-demand` después.
+Misma causa que el punto anterior (OpenGL en la gráfica integrada). Ábrelas con `nvrun` (con ZED_Depth_Viewer y ZED_Diagnostic funciona bien). Si **con `nvrun` la ventana parpadea** (cuadros negros intermitentes; nos pasó con ZED_Explorer), `__GL_SYNC_TO_VBLANK=1` no lo arregla: usa la forma B (`sudo prime-select nvidia && sudo reboot`) mientras trabajes con las herramientas, y regresa a `on-demand` después.
 
 ### Pantalla negra tras instalar el driver
 
@@ -195,3 +195,7 @@ Usa modelo YOLO más pequeño (`yolo11n.pt`), `--half`, resolución menor, `--pr
 - Foro oficial: <https://community.stereolabs.com>
 - Documentación: <https://www.stereolabs.com/docs>
 - Adjunta el JSON de `ZED_Diagnostic` y la salida de `scripts/00_verificar_sistema.sh`.
+
+---
+
+➡️ ¿Vas a llevar el proyecto al robot? [9. Pasar a la Jetson Thor](09_jetson_thor.md)

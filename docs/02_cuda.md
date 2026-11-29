@@ -127,7 +127,7 @@ No necesariamente. `pip install torch` (que instala Ultralytics) **trae sus prop
 
 ## 2.6 Jetson
 
-En Jetson **no instales CUDA a mano**: viene con JetPack. Descarga el ZED SDK para tu versión de JetPack/L4T (`cat /etc/nv_tegra_release`).
+En Jetson **no instales CUDA a mano**: viene con JetPack. Para la **Jetson Thor del robot** usa JetPack 7.2 (CUDA 13.2) y el ZED SDK 5.5 para L4T 39.2: todo el procedimiento está en el [capítulo 9](09_jetson_thor.md).
 
 ---
 

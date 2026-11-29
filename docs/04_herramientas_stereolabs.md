@@ -15,7 +15,7 @@ Todas están en `/usr/local/zed/tools/` y se abren desde la terminal por su nomb
 | ZED Calibration | `ZED_Calibration` | Recalibrar (ver capítulo 5) |
 | ZED360 | `ZED360` | Calibrar sistemas de varias cámaras (Fusion) — no lo necesitas con una sola |
 
-> 💻 **Laptops con dos GPUs (modo `on-demand`):** estas herramientas usan OpenGL. Si fallan, se ven en negro o `ZED_Diagnostic` dice `OpenGL default GPU appears incorrect`, ábrelas con el atajo `nvrun` (ej. `nvrun ZED_Depth_Viewer`) o cambia a `prime-select nvidia`. **Si con `nvrun` la ventana parpadea** (pasa con ZED_Explorer en algunas laptops), usa `sudo prime-select nvidia && sudo reboot` mientras uses estas herramientas. Si aún no tienes el atajo, créalo una vez con:
+> 💻 **Laptops con dos GPUs (modo `on-demand`):** estas herramientas usan OpenGL. Si fallan, se ven en negro o `ZED_Diagnostic` dice `OpenGL default GPU appears incorrect`, ábrelas con el atajo `nvrun` (ej. `nvrun ZED_Depth_Viewer`) o cambia a `prime-select nvidia`. `nvrun ZED_Depth_Viewer` y `nvrun ZED_Diagnostic` funcionan bien; **si con `nvrun` alguna ventana parpadea** (nos pasó solo con ZED_Explorer), usa `sudo prime-select nvidia && sudo reboot` mientras la uses. Si aún no tienes el atajo, créalo una vez con:
 >
 > ```bash
 > echo "alias nvrun='__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia'" >> ~/.bashrc
