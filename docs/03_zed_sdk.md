@@ -5,8 +5,11 @@ El ZED SDK contiene las librerías que convierten las dos imágenes de la cámar
 ## 3.1 Descargar
 
 1. Entra a <https://www.stereolabs.com/developers/release>.
-2. Elige **Linux → Ubuntu 22 o 24 → la versión de CUDA** que instalaste (o que quieres que instale).
-3. Descarga el archivo `ZED_SDK_Ubuntu??_cuda??.?_tensorrt??.?_v?.?.?.zstd.run` (pesa varios cientos de MB).
+2. Baja a la sección **Ubuntu 24**.
+3. Descarga la fila **CUDA 13 / TensorRT 11** (todas las filas se llaman igual, "ZED SDK for Ubuntu 24 5.x"; fíjate en las columnas de CUDA y TensorRT). Pesa varios cientos de MB.
+4. Revisa el nombre del archivo descargado: debe ser `ZED_SDK_Ubuntu24_cuda13...zstd.run`. Si dice `Ubuntu22` o `cuda12`, descargaste el equivocado.
+
+> ⚠️ **No uses los instaladores de CUDA 12 ni TensorRT 10**, aunque también aparezcan para Ubuntu 24. La configuración oficial del proyecto es **CUDA 13 + TensorRT 11** (ver capítulo 2).
 
 ## 3.2 Instalar paso a paso
 
@@ -36,7 +39,7 @@ chmod +x ZED_SDK_Ubuntu*.zstd.run
 |-------------------|-----------------------|---------|
 | Licencia | `q` para salir del texto, luego `y` | Aceptar |
 | Instalar dependencias | `y` | Librerías del sistema que necesita |
-| Instalar CUDA (si no lo detecta) | `y` (opción A del cap. 2) | Instala la versión correcta |
+| Instalar CUDA (si no lo detecta) | `y` (opción A del cap. 2) | Instala CUDA 13, la versión exacta de este instalador. No toca tu driver si ya es 580+ |
 | AI module (Object Detection / Neural Depth) | `y` | Necesario para `DEPTH_MODE.NEURAL` y detección nativa |
 | Optimizar modelos de IA ahora | `n` (o `y` si tienes tiempo) | Tarda; se puede hacer después |
 | Samples | `y` | Ejemplos oficiales en `/usr/local/zed/samples` |
@@ -54,7 +57,7 @@ sudo reboot
 **O con el script del repo:**
 
 ```bash
-bash scripts/03_instalar_zed_sdk.sh ~/Descargas/ZED_SDK_Ubuntu22_cuda12.8_tensorrt10.9_v5.x.x.zstd.run
+bash scripts/03_instalar_zed_sdk.sh ~/Descargas/ZED_SDK_Ubuntu24_cuda13*.zstd.run
 ```
 
 ### Modo silencioso (servidores / instalación repetible)
@@ -126,7 +129,7 @@ Si algo falla, presiona **Save** para exportar el reporte JSON (útil para pedir
   python3 -m pip uninstall pyzed
   ```
 
-  CUDA no se borra; si quieres quitarlo: `sudo apt remove --purge "cuda-toolkit-12-8"`.
+  CUDA no se borra; si quieres quitarlo: `sudo apt remove --purge "cuda-toolkit-13-X"`.
 
 ---
 

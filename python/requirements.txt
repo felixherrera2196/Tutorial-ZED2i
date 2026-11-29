@@ -3,7 +3,8 @@
 # IMPORTANTE: pyzed NO está aquí. Se instala con el script del ZED SDK, dentro del venv activo:
 #     python /usr/local/zed/get_python_api.py
 #
-# Ultralytics instala PyTorch. En Linux x86_64 el wheel de PyPI ya trae soporte CUDA.
+# Ultralytics instala PyTorch. Desde PyTorch 2.11 el wheel de PyPI para Linux x86_64 trae CUDA 13.0,
+# que coincide con la configuración del proyecto (CUDA 13).
 # Si torch.cuda.is_available() sale False, ver docs/08_solucion_problemas.md.
 
 numpy

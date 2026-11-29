@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Instala el ZED SDK a partir del archivo .zstd.run descargado de stereolabs.com
-# Uso: bash scripts/03_instalar_zed_sdk.sh ~/Descargas/ZED_SDK_Ubuntu22_cuda12.8_tensorrt10.9_v5.x.x.zstd.run [silent]
+# Configuración oficial: Ubuntu 24 / CUDA 13 / TensorRT 11.
+# Uso: bash scripts/03_instalar_zed_sdk.sh ~/Descargas/ZED_SDK_Ubuntu24_cuda13*.zstd.run [silent]
 #   - Sin "silent": instalador interactivo (recomendado la primera vez).
 #   - Con "silent": instala todo por defecto EXCEPTO la API de Python (la ponemos en el venv).
 
@@ -24,6 +25,19 @@ NOMBRE=$(basename "$RUN")
 CUDA_REQ=$(echo "$NOMBRE" | grep -o 'cuda[0-9]*\.[0-9]*' | sed 's/cuda//' || true)
 echo "Instalador: $NOMBRE"
 echo "CUDA requerido por este instalador: ${CUDA_REQ:-desconocido}"
+
+# Validar que sea el instalador oficial del proyecto
+PROBLEMAS=0
+echo "$NOMBRE" | grep -q "Ubuntu24" || { echo "AVISO: el instalador no es para Ubuntu 24."; PROBLEMAS=1; }
+[[ "${CUDA_REQ:-}" == 13* ]] || { echo "AVISO: el instalador no es de CUDA 13 (es ${CUDA_REQ:-?})."; PROBLEMAS=1; }
+if echo "$NOMBRE" | grep -qi "tensorrt"; then
+  echo "$NOMBRE" | grep -qi "tensorrt11" || { echo "AVISO: el instalador no es de TensorRT 11."; PROBLEMAS=1; }
+fi
+if [ "$PROBLEMAS" -ne 0 ]; then
+  echo "La configuración oficial del proyecto es: Ubuntu 24 / CUDA 13 / TensorRT 11."
+  read -r -p "¿Seguro que quieres continuar con este instalador? [s/N] " r
+  [[ "$r" =~ ^[sS]$ ]] || exit 1
+fi
 if command -v nvcc >/dev/null 2>&1; then
   CUDA_ACT=$(nvcc --version | grep -o 'release [0-9.]*' | awk '{print $2}')
   echo "CUDA instalado (nvcc): $CUDA_ACT"

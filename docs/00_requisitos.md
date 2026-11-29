@@ -34,7 +34,7 @@ Revisa siempre la página de [especificaciones recomendadas](https://www.stereol
 
 ## 0.3 Sistema operativo
 
-- **Ubuntu 22.04 LTS o 24.04 LTS** de 64 bits (lo que usa este tutorial).
+- **Ubuntu 24.04 LTS** de 64 bits. Es la versión **oficial del proyecto**: toda la configuración (CUDA 13 + TensorRT 11) está definida para 24.04. No uses 22.04 ni otra distribución.
 - Kernel genérico de Ubuntu (evita kernels personalizados; complican el driver NVIDIA).
 - Usuario con permisos `sudo`.
 - Conexión a internet (para drivers, CUDA, SDK y para que el SDK descargue la **calibración de fábrica** la primera vez que conectas la cámara).
@@ -66,6 +66,6 @@ Lo vas a volver a correr al final de cada capítulo: es tu "semáforo".
 
 ---
 
-✅ **Listo para continuar cuando:** tienes GPU NVIDIA compatible, puerto USB 3 y Ubuntu 22.04/24.04.
+✅ **Listo para continuar cuando:** tienes GPU NVIDIA compatible, puerto USB 3 y Ubuntu 24.04.
 
 ➡️ Siguiente: [1. Driver de la tarjeta NVIDIA](01_driver_nvidia.md)

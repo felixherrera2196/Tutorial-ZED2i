@@ -14,8 +14,8 @@ titulo "Sistema operativo"
 if [ -f /etc/lsb-release ]; then
   . /etc/lsb-release
   case "${DISTRIB_RELEASE:-}" in
-    22.04|24.04) ok "Ubuntu ${DISTRIB_RELEASE} (soportado)";;
-    *) aviso "Ubuntu ${DISTRIB_RELEASE:-desconocido}: este tutorial asume 22.04 o 24.04";;
+    24.04) ok "Ubuntu ${DISTRIB_RELEASE} (versión oficial del proyecto)";;
+    *) aviso "Ubuntu ${DISTRIB_RELEASE:-desconocido}: el proyecto usa Ubuntu 24.04";;
   esac
 else
   aviso "No parece Ubuntu"
@@ -41,6 +41,11 @@ if command -v nvidia-smi >/dev/null 2>&1 && nvidia-smi >/dev/null 2>&1; then
   MAXCUDA=$(nvidia-smi | grep -o 'CUDA Version: [0-9.]*' | awk '{print $3}')
   ok "Driver ${DRV} — ${GPU} — ${MEM}"
   echo "         CUDA máxima soportada por el driver: ${MAXCUDA:-?}"
+  if [ -n "${MAXCUDA:-}" ] && [ "${MAXCUDA%%.*}" -ge 13 ] 2>/dev/null; then
+    ok "El driver soporta CUDA 13 (requerido por el proyecto)"
+  else
+    mal "El driver no soporta CUDA 13 → instala driver 580 o superior (capítulo 1)"
+  fi
   if [ -n "${CC:-}" ]; then
     if awk "BEGIN{exit !(${CC} >= 7.5)}"; then
       ok "Compute Capability ${CC} (>= 7.5)"
@@ -60,7 +65,12 @@ fi
 
 titulo "CUDA Toolkit"
 if command -v nvcc >/dev/null 2>&1; then
-  ok "nvcc $(nvcc --version | grep -o 'release [0-9.]*' | awk '{print $2}')"
+  NVCC_VER=$(nvcc --version | grep -o 'release [0-9.]*' | awk '{print $2}')
+  if [[ "$NVCC_VER" == 13* ]]; then
+    ok "nvcc ${NVCC_VER} (CUDA 13, correcto)"
+  else
+    aviso "nvcc ${NVCC_VER}: el proyecto usa CUDA 13 (revisa 'sudo update-alternatives --config cuda')"
+  fi
 elif [ -x /usr/local/cuda/bin/nvcc ]; then
   aviso "CUDA instalado en /usr/local/cuda pero no está en el PATH (capítulo 2, paso 4)"
 else

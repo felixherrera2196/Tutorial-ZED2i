@@ -55,7 +55,7 @@ sudo ubuntu-drivers install
 # sudo apt -y install nvidia-driver-580
 ```
 
-> Para CUDA 12.x conviene un driver de la rama 5xx reciente; para CUDA 13.x necesitas driver 580 o superior. Si dudas, usa el "recommended" más nuevo.
+> ⚠️ **Este proyecto usa CUDA 13, que necesita driver 580 o superior.** Si `ubuntu-drivers devices` recomienda uno más viejo, instala explícitamente la rama 580 o una más nueva (ej. `sudo apt -y install nvidia-driver-580`).
 
 **Paso 4.** Reinicia:
 
@@ -96,6 +96,8 @@ Debes ver algo parecido a:
 +-----------------------------------------------------------------------------+
 ```
 
+**Revisa la esquina superior derecha:** debe decir `CUDA Version: 13.0` o más. Si dice 12.x, tu driver es demasiado viejo para este proyecto → instala la rama 580 o superior (paso 3).
+
 Comprueba también que el driver *nouveau* (libre) no esté cargado:
 
 ```bash
@@ -115,6 +117,6 @@ En modo `on-demand` CUDA sigue funcionando (CUDA no necesita que la NVIDIA manej
 
 ---
 
-✅ **Listo para continuar cuando:** `nvidia-smi` muestra tu GPU y la versión de driver.
+✅ **Listo para continuar cuando:** `nvidia-smi` muestra tu GPU, driver 580 o superior y `CUDA Version: 13.x`.
 
 ➡️ Siguiente: [2. CUDA](02_cuda.md)

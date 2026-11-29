@@ -68,7 +68,7 @@ git clone https://github.com/felixherrera2196/Tutorial-ZED2i.git && cd Tutorial-
 
 bash scripts/00_verificar_sistema.sh          # ¿qué tengo instalado?
 bash scripts/01_instalar_driver_nvidia.sh     # driver (reinicia después)
-bash scripts/02_instalar_cuda.sh 12.8         # la versión que pida tu instalador del ZED SDK
+bash scripts/02_instalar_cuda.sh 13.X         # opcional: el instalador del ZED SDK puede instalar CUDA 13 por ti
 bash scripts/03_instalar_zed_sdk.sh ~/Descargas/ZED_SDK_Ubuntu*.zstd.run
 bash scripts/04_crear_entorno_python.sh       # venv + pyzed + ultralytics + opencv
 
@@ -78,16 +78,22 @@ python 00_verificar_entorno.py
 python 05_yolo_ubicacion_3d.py
 ```
 
-## Plataforma de referencia
+## Configuración oficial del proyecto (no la cambies)
 
-El tutorial está escrito y probado conceptualmente para:
+Este tutorial existe para que **cualquier persona pueda recrear exactamente el mismo entorno**. Usa esta combinación y no otra:
 
-- **Ubuntu 22.04 o 24.04 LTS** (x86_64) — es la plataforma principal.
-- GPU NVIDIA de escritorio/laptop. Las versiones recientes del ZED SDK piden **Compute Capability 7.5 o superior** (Turing / RTX 20xx en adelante). Revisa el capítulo 0.
-- Windows 10/11: ver el [anexo](docs/anexo_windows.md).
-- Jetson (Orin, etc.): el flujo es distinto (JetPack ya trae driver y CUDA); se mencionan diferencias puntuales.
+| Componente | Versión obligatoria |
+|-----------|---------------------|
+| Sistema operativo | **Ubuntu 24.04 LTS** (x86_64) |
+| Driver NVIDIA | **580 o superior** (`nvidia-smi` debe mostrar "CUDA Version: 13.x") |
+| CUDA | **13** |
+| TensorRT | **11** |
+| ZED SDK | **5.6** o más nuevo, instalador **"Ubuntu 24 — CUDA 13 — TensorRT 11"** |
+| GPU | NVIDIA con **Compute Capability ≥ 7.5** (RTX 20xx o más nueva) |
 
-> ⚠️ Las versiones de software cambian seguido. Donde aparezca un número de versión (ej. `cuda 12.8`, `SDK 5.x`) tómalo como **ejemplo**: la regla es *usar la versión de CUDA que indique el nombre del instalador del ZED SDK que descargues*.
+> ⚠️ En la página de descargas de Stereolabs aparecen también instaladores para **CUDA 12** y para **TensorRT 10**. **No los uses**: el proyecto está estandarizado en **CUDA 13 + TensorRT 11** para que todo lo que se desarrolle aquí sea compatible con la plataforma final. Si tienes CUDA 12 instalado de antes, no pasa nada: el instalador de CUDA 13 convive con él (ver capítulo 2).
+
+Windows 10/11: ver el [anexo](docs/anexo_windows.md) (solo como referencia; la plataforma oficial es Ubuntu 24.04).
 
 ## Roadmap
 

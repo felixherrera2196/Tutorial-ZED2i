@@ -2,25 +2,26 @@
 
 CUDA es la plataforma de NVIDIA para hacer cómputo en la GPU. El ZED SDK la usa para calcular la profundidad, la nube de puntos, el tracking y los modelos de IA.
 
-## 2.1 La regla de oro: CUDA lo decide el instalador del ZED SDK
+## 2.1 La versión de este proyecto: CUDA 13 + TensorRT 11
 
-Stereolabs publica **un instalador por combinación** de Ubuntu + CUDA (+ TensorRT). El nombre del archivo te lo dice todo:
+Stereolabs publica **un instalador del ZED SDK por cada combinación** de Ubuntu + CUDA + TensorRT. Para Ubuntu 24 verás varias filas con el mismo nombre ("ZED SDK for Ubuntu 24 5.x"); solo cambian las columnas de CUDA y TensorRT:
 
-```
-ZED_SDK_Ubuntu22_cuda12.8_tensorrt10.9_v5.x.x.zstd.run
-          │          │           │          └── versión del SDK
-          │          │           └───────────── TensorRT con el que fue compilado
-          │          └───────────────────────── CUDA que necesitas instalar
-          └──────────────────────────────────── versión de Ubuntu
-```
+| CUDA | TensorRT | ¿Usar en este proyecto? |
+|------|----------|-------------------------|
+| **13** | **11** | ✅ **SÍ — esta es la oficial** |
+| 13 | 10 | ❌ No |
+| 12 | 11 | ❌ No |
+| 12 | 10 | ❌ No |
 
-**Por lo tanto, el orden correcto es:**
+> **¿Por qué no CUDA 12, si también funciona en la PC?** Porque este proyecto se diseñó para pasar después a la plataforma final del robot, que usa CUDA 13. Si todos desarrollan con **CUDA 13 + TensorRT 11**, lo que funciona en la PC funciona igual allá y no hay sorpresas de versiones. **No cambies esta combinación.**
 
-1. Ve a la página de descargas: <https://www.stereolabs.com/developers/release>
-2. Elige tu Ubuntu (22 o 24) y mira qué versiones de CUDA ofrecen.
-3. Elige una versión de CUDA que tu **driver soporte** (la de `nvidia-smi` debe ser ≥).
-4. Descarga ese `.run` y guárdalo (lo usas en el capítulo 3).
-5. Instala **exactamente ese CUDA mayor.menor** (ej. `12.8`).
+**El orden correcto es:**
+
+1. Verifica que tu driver soporte CUDA 13: `nvidia-smi` debe decir `CUDA Version: 13.x` (capítulo 1).
+2. Ve a la página de descargas: <https://www.stereolabs.com/developers/release>
+3. En la sección **Ubuntu 24**, descarga la fila **CUDA 13 / TensorRT 11**.
+4. Guarda el `.run` en `~/Descargas` (lo usas en el capítulo 3).
+5. Instala CUDA 13 con la opción A (lo instala el SDK) o con la opción B (manual), usando **exactamente el 13.X** que indique el nombre del archivo descargado (`..._cuda13.X_...`).
 
 ## 2.2 Dos caminos
 
@@ -48,15 +49,15 @@ sudo dpkg -i cuda-keyring_1.1-1_all.deb
 sudo apt-get update
 ```
 
-**Paso 3.** Instala **solo el toolkit** de la versión que pide tu instalador del SDK (ejemplo 12.8):
+**Paso 3.** Instala **solo el toolkit** de CUDA 13 con el número exacto que trae el nombre de tu instalador del SDK. Reemplaza `X` por ese número (ej. si el archivo dice `cuda13.0`, usa `cuda-toolkit-13-0`):
 
 ```bash
-sudo apt-get -y install cuda-toolkit-12-8
+sudo apt-get -y install cuda-toolkit-13-X
 ```
 
 > ⚠️ Diferencia importante entre paquetes:
-> - `cuda-toolkit-12-8` → instala solo CUDA (**no toca tu driver**). ✅ Recomendado.
-> - `cuda-12-8` → instala CUDA **y además un driver**, que puede reemplazar el que pusiste en el capítulo 1.
+> - `cuda-toolkit-13-X` → instala solo CUDA (**no toca tu driver**). ✅ Recomendado.
+> - `cuda-13-X` → instala CUDA **y además un driver**, que puede reemplazar el que pusiste en el capítulo 1.
 > - `cuda` (sin número) → la última versión disponible, que probablemente **no** coincida con el SDK. ❌ Evítalo.
 
 **Paso 4.** Agrega CUDA al `PATH` (para que exista `nvcc`). Añade al final de `~/.bashrc`:
@@ -67,20 +68,20 @@ echo 'export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH' >> ~/.bashr
 source ~/.bashrc
 ```
 
-`/usr/local/cuda` es un enlace simbólico a la versión activa (ej. `/usr/local/cuda-12.8`).
+`/usr/local/cuda` es un enlace simbólico a la versión activa (ej. `/usr/local/cuda-13.X`).
 
 **O con el script del repo:**
 
 ```bash
-bash scripts/02_instalar_cuda.sh 12.8
+bash scripts/02_instalar_cuda.sh 13.X    # X = el número del nombre de tu instalador del SDK
 ```
 
 ## 2.3 Verificación
 
 ```bash
-nvcc --version          # debe decir "release 12.8" (o la que instalaste)
-ls -l /usr/local/cuda   # debe apuntar a cuda-12.8
-nvidia-smi              # la "CUDA Version" de arriba debe ser >= 12.8
+nvcc --version          # debe decir "release 13.X"
+ls -l /usr/local/cuda   # debe apuntar a cuda-13.X
+nvidia-smi              # la "CUDA Version" de arriba debe ser >= 13.X
 ```
 
 Prueba opcional (compilar y correr un programa en la GPU):
@@ -98,7 +99,7 @@ Debe imprimir 4 líneas "Hola desde el hilo ...".
 
 ## 2.4 ¿Tengo varias versiones de CUDA?
 
-Puedes tener `/usr/local/cuda-12.6` y `/usr/local/cuda-12.8` a la vez. El SDK usa la que le corresponde. Para cambiar la activa:
+Puedes tener, por ejemplo, `/usr/local/cuda-12.8` (de otro proyecto) y `/usr/local/cuda-13.X` a la vez. El ZED SDK usa la suya. Para este proyecto, la activa debe ser la 13. Para cambiarla:
 
 ```bash
 sudo update-alternatives --config cuda
@@ -106,7 +107,7 @@ sudo update-alternatives --config cuda
 
 ## 2.5 ¿Y PyTorch / YOLO? ¿Usan este CUDA?
 
-No necesariamente. `pip install torch` (que instala Ultralytics) **trae sus propias librerías CUDA** dentro del paquete. Solo necesita un **driver** suficientemente nuevo. Por eso es normal tener CUDA 12.8 para el ZED SDK y PyTorch con CUDA 12.x distinto: conviven sin problema. Lo verificamos en el capítulo 6.
+No necesariamente. `pip install torch` (que instala Ultralytics) **trae sus propias librerías CUDA** dentro del paquete. Solo necesita un **driver** suficientemente nuevo. Desde PyTorch 2.11, el paquete de PyPI ya viene con **CUDA 13.0**, así que con `pip install ultralytics` todo el proyecto queda en la serie 13. Aunque la versión menor no coincida exactamente con la del ZED SDK (ej. 13.0 vs 13.2), conviven sin problema. Lo verificamos en el capítulo 6.
 
 ## 2.6 Jetson
 
@@ -114,6 +115,6 @@ En Jetson **no instales CUDA a mano**: viene con JetPack. Descarga el ZED SDK pa
 
 ---
 
-✅ **Listo para continuar cuando:** `nvcc --version` muestra la versión que pide tu instalador del ZED SDK (o elegiste la opción A).
+✅ **Listo para continuar cuando:** descargaste el instalador **Ubuntu 24 / CUDA 13 / TensorRT 11** y `nvcc --version` muestra 13.X (o elegiste la opción A y dejarás que el SDK instale CUDA 13).
 
 ➡️ Siguiente: [3. ZED SDK](03_zed_sdk.md)

@@ -36,11 +36,11 @@ Falta el PATH (capítulo 2.2, paso 4) o solo instalaste el driver. `ls /usr/loca
 
 ### El instalador del ZED SDK dice que no encuentra CUDA o que la versión no coincide
 
-La versión de CUDA instalada debe coincidir con la del nombre del instalador (`..._cuda12.8_...`). Instala esa versión (`sudo apt install cuda-toolkit-12-8`) o descarga el instalador del SDK que coincida con tu CUDA.
+La versión de CUDA instalada debe coincidir con la del nombre del instalador (`..._cuda13.X_...`). Instala esa versión (`sudo apt install cuda-toolkit-13-X`) o deja que el instalador la instale. **No cambies a un instalador de CUDA 12**: el proyecto usa CUDA 13 + TensorRT 11.
 
 ### `CUDA driver version is insufficient for CUDA runtime version`
 
-Tu driver es más viejo que el CUDA que intentas usar. Actualiza el driver (capítulo 1) — `nvidia-smi` debe mostrar una "CUDA Version" ≥ la del toolkit.
+Tu driver es más viejo que el CUDA que intentas usar. Para CUDA 13 necesitas driver **580 o superior** (capítulo 1); `nvidia-smi` debe mostrar "CUDA Version: 13.x".
 
 ## Cámara
 
@@ -114,10 +114,10 @@ La versión de `pyzed` no coincide con el SDK (pasa tras actualizar el SDK). Rei
 
    ```bash
    pip uninstall -y torch torchvision
-   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130
    ```
 
-   (Usa el sufijo `cuXXX` que soporte tu driver; ve <https://pytorch.org/get-started/locally/>.)
+   (`cu130` = CUDA 13.0; también existe `cu132` = CUDA 13.2. No uses `cu12x`: el proyecto está en CUDA 13. Confirma las opciones en <https://pytorch.org/get-started/locally/>.)
 
 ### `cv2.imshow` falla (`The function is not implemented`, `qt.qpa.plugin`)
 
