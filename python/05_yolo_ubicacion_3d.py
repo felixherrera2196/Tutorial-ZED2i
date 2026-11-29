@@ -24,7 +24,7 @@ import numpy as np
 import pyzed.sl as sl
 from ultralytics import YOLO
 
-from zed_comun import abrir_camara, crear_runtime, argumentos_base, es_fin_de_svo
+from zed_comun import abrir_camara, crear_runtime, argumentos_base, es_fin_de_svo, opciones_precision
 
 
 # --------------------------------------------------------------------------------------
@@ -157,7 +157,7 @@ def main():
 
                 # 5) Detección ------------------------------------------------------------
                 res = modelo.predict(frame, conf=args.conf, iou=args.iou, imgsz=args.imgsz,
-                                     classes=args.clases, half=args.half, device=dispositivo,
+                                     classes=args.clases, device=dispositivo, **opciones_precision(args.half),
                                      verbose=False)[0]
 
                 detecciones = []

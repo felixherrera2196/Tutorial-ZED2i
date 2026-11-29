@@ -146,6 +146,8 @@ python yolo_zed.py         # q para salir
 
 Para cambiar el modelo, la confianza o las clases, edita las líneas `YOLO("yolo26n.pt")` y `modelo.predict(frame, conf=0.4, ...)` (p. ej. agrega `classes=[0]` para detectar solo personas). Las secciones 7.4–7.7 explican cada parte y aplican igual a este archivo.
 
+> Si ves `WARNING ⚠️ 'half' is deprecated ... Use 'quantize' instead`, es solo un aviso de Ultralytics (cambió el nombre de la opción): no afecta la detección. En el código usa `quantize=16` en lugar de `half=True`.
+
 ### Opciones útiles (versión del repositorio)
 
 ```bash
@@ -251,8 +253,8 @@ Es el mismo enfoque que el ejemplo oficial de Stereolabs: <https://github.com/st
 1. **Resolución**: `--resolucion VGA` o HD720 (no HD2K).
 2. **Modo de profundidad**: `--profundidad NEURAL_LIGHT`.
 3. **Modelo YOLO**: `n` en vez de `s`/`m`; `--imgsz 480`.
-4. **Media precisión**: `--half` (FP16 en GPU, casi sin pérdida).
-5. **TensorRT** (más adelante): `yolo export model=yolo26n.pt format=engine half=True` y luego `--modelo yolo26n.engine`.
+4. **Media precisión**: `--half` (FP16 en GPU, casi sin pérdida). Internamente el script usa `quantize=16`, el nombre nuevo en Ultralytics 8.4.80+ (antes `half=True`).
+5. **TensorRT** (más adelante): `yolo export model=yolo26n.pt format=engine quantize=16` y luego `--modelo yolo26n.engine`.
 6. Ambos (ZED SDK y PyTorch) comparten la GPU: en GPUs de 4 GB usa modelos pequeños.
 
 ## 7.7 Limitaciones a tener en cuenta

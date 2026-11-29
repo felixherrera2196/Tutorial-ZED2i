@@ -22,7 +22,7 @@ import numpy as np
 import pyzed.sl as sl
 from ultralytics import YOLO
 
-from zed_comun import abrir_camara, crear_runtime, argumentos_base, es_fin_de_svo
+from zed_comun import abrir_camara, crear_runtime, argumentos_base, es_fin_de_svo, opciones_precision
 
 
 def cajas_yolo_a_zed(resultado):
@@ -113,7 +113,7 @@ def main():
 
             # 3) YOLO en 2D → se lo damos al SDK -----------------------------------------
             res = modelo.predict(frame, conf=args.conf, imgsz=args.imgsz, classes=args.clases,
-                                 half=args.half, device=dispositivo, verbose=False)[0]
+                                 device=dispositivo, verbose=False, **opciones_precision(args.half))[0]
             zed.ingest_custom_box_objects(cajas_yolo_a_zed(res))
 
             # 4) El SDK devuelve objetos 3D con ID --------------------------------------

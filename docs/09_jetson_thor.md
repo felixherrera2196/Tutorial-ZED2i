@@ -143,7 +143,7 @@ python 05_yolo_ubicacion_3d.py --sin-ventana --sistema ros     # sin pantalla, c
 **Paso 6.5** — Más FPS con TensorRT (recomendado en Jetson). Exporta **en la Thor** (un `.engine` solo sirve en la GPU y versión de TensorRT donde se creó):
 
 ```bash
-yolo export model=yolo26n.pt format=engine half=True
+yolo export model=yolo26n.pt format=engine quantize=16
 python 05_yolo_ubicacion_3d.py --modelo yolo26n.engine --sin-ventana
 ```
 

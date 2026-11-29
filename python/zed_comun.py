@@ -119,3 +119,19 @@ def crear_runtime(args) -> "sl.RuntimeParameters":
 
 def es_fin_de_svo(err) -> bool:
     return err == sl.ERROR_CODE.END_OF_SVOFILE_REACHED
+
+
+def opciones_precision(usar_fp16: bool) -> dict:
+    """Argumentos de precisión para model.predict().
+
+    Ultralytics >= 8.4.80 reemplazó 'half' por 'quantize' (16 = FP16) y avisa si se usa 'half'.
+    Solo pasamos la opción cuando se pide FP16, y con el nombre que entienda la versión instalada.
+    """
+    if not usar_fp16:
+        return {}
+    try:
+        import ultralytics
+        partes = tuple(int(x) for x in ultralytics.__version__.split(".")[:3])
+    except Exception:
+        partes = (0, 0, 0)
+    return {"quantize": 16} if partes >= (8, 4, 80) else {"half": True}
