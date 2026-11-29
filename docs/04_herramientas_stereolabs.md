@@ -15,6 +15,8 @@ Todas están en `/usr/local/zed/tools/` y se abren desde la terminal por su nomb
 | ZED Calibration | `ZED_Calibration` | Recalibrar (ver capítulo 5) |
 | ZED360 | `ZED360` | Calibrar sistemas de varias cámaras (Fusion) — no lo necesitas con una sola |
 
+> 💻 **Laptops con dos GPUs (modo `on-demand`):** estas herramientas usan OpenGL. Si fallan, se ven en negro o `ZED_Diagnostic` dice `OpenGL default GPU appears incorrect`, ábrelas con `nvrun` (ej. `nvrun ZED_Depth_Viewer`) o cambia a `prime-select nvidia`. Las dos formas están explicadas paso a paso en el [capítulo 1.6](01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia).
+
 > Según la versión del SDK, algunas herramientas pueden cambiar de nombre o fusionarse (p. ej. ZED Studio integra funciones de Explorer). Lista lo que tienes con `ls /usr/local/zed/tools`.
 
 ---

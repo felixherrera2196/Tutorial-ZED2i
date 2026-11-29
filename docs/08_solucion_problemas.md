@@ -24,6 +24,33 @@ ZED_Diagnostic -c
 
 4. ¿Actualizaste el kernel? El módulo DKMS debe recompilarse: `sudo apt install --reinstall nvidia-driver-XXX`.
 
+### `ZED_Diagnostic`: `Errors occurred` + `OpenGL default GPU appears incorrect`
+
+Pasa en **laptops con gráficos híbridos** (Intel/AMD + NVIDIA) en modo `on-demand`: las herramientas de Stereolabs usan OpenGL y este corre en la gráfica integrada. **La instalación del SDK y CUDA están bien.**
+
+Diagnóstico:
+
+```bash
+glxinfo | grep "OpenGL vendor"   # dice Intel/AMD → ese es el problema
+prime-select query               # normalmente: on-demand
+```
+
+Dos soluciones (detalle en el [capítulo 1.6](01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia)):
+
+- **A — Conservar batería:** ejecutar las herramientas forzando la NVIDIA solo para ese programa:
+
+  ```bash
+  __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia ZED_Diagnostic
+  # o, con el alias del capítulo 1.6:
+  nvrun ZED_Diagnostic
+  ```
+
+- **B — Siempre NVIDIA:** `sudo prime-select nvidia && sudo reboot` (para volver: `sudo prime-select on-demand && sudo reboot`).
+
+### Las herramientas de Stereolabs se ven en negro o se cierran al abrir
+
+Misma causa que el punto anterior (OpenGL en la gráfica integrada). Ábrelas con `nvrun` o usa la forma B.
+
 ### Pantalla negra tras instalar el driver
 
 Arranca en modo recuperación (mantén `Shift`/`Esc` en el arranque) → *root shell* → `sudo apt purge 'nvidia-*' && sudo reboot` y reinstala con `ubuntu-drivers install`.

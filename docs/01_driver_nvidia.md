@@ -106,14 +106,105 @@ lsmod | grep nouveau   # no debe imprimir nada
 
 ## 1.6 Laptops con gráficos híbridos (Intel/AMD + NVIDIA)
 
-Para que todo corra en la NVIDIA:
+Muchas laptops (por ejemplo ASUS ROG, Legion, Omen, etc.) tienen **dos GPUs**: la integrada (Intel/AMD) y la NVIDIA. En Ubuntu, por defecto quedan en modo **`on-demand`**: la pantalla y las ventanas se dibujan con la integrada y la NVIDIA solo se usa cuando se le pide.
+
+**¿Afecta a la ZED?**
+
+- **CUDA (profundidad, YOLO, Python): NO.** CUDA siempre usa la NVIDIA, sin importar el modo.
+- **Herramientas gráficas de Stereolabs (OpenGL): SÍ.** `ZED_Diagnostic`, `ZED_Explorer`, `ZED_Depth_Viewer`, `ZEDfu`, etc. pueden fallar o verse en negro si OpenGL usa la integrada.
+
+### Síntoma típico
+
+```text
+$ ZED_Diagnostic
+Errors occurred
+OpenGL default GPU appears incorrect, make sure that your NVIDIA driver is installed and
+run "sudo prime-select nvidia" if applicable, then reboot.
+"glxinfo | grep "OpenGL vendor"" should output "NVIDIA"
+```
+
+### Paso 1 — Confirmar el modo actual
 
 ```bash
-sudo prime-select nvidia   # o "on-demand"
+sudo apt -y install mesa-utils            # trae el comando glxinfo
+glxinfo | grep "OpenGL vendor"            # "Intel" o "AMD" → OpenGL NO está usando la NVIDIA
+prime-select query                        # on-demand | nvidia | intel
+supergfxctl -g 2>/dev/null                # solo existe si instalaste las herramientas de ASUS (asusctl/supergfxctl)
+```
+
+Si `OpenGL vendor` dice **Intel/AMD**, elige una de las dos formas siguientes.
+
+### Forma A — Seguir en `on-demand` (ahorra batería) y usar la NVIDIA solo cuando haga falta ✅ recomendada en laptop
+
+No cambias nada del sistema: antepones dos variables al comando para que **ese programa** use la NVIDIA.
+
+**Paso A.1** — Probarlo:
+
+```bash
+__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia ZED_Diagnostic
+```
+
+Si así sale sin errores, tu instalación está bien.
+
+**Paso A.2** — Crear un atajo para no escribir las variables cada vez. Agrega un alias a `~/.bashrc`:
+
+```bash
+echo "alias nvrun='__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia'" >> ~/.bashrc
+source ~/.bashrc
+```
+
+**Paso A.3** — Usarlo con cualquier herramienta:
+
+```bash
+nvrun ZED_Diagnostic
+nvrun ZED_Explorer          # o ZED_Studio
+nvrun ZED_Depth_Viewer
+nvrun ZED_Sensor_Viewer
+nvrun ZEDfu
+nvrun ZED_Calibration
+```
+
+Comprobación (debe decir NVIDIA):
+
+```bash
+nvrun glxinfo | grep "OpenGL vendor"
+```
+
+> Los scripts de Python del tutorial **no necesitan** `nvrun`: usan CUDA (siempre NVIDIA) y las ventanas de OpenCV no dependen de OpenGL. Si algún día una ventana de un script se ve en negro, puedes correrlo igual: `nvrun python 05_yolo_ubicacion_3d.py`.
+
+### Forma B — Usar SIEMPRE la NVIDIA (más simple, gasta más batería)
+
+Recomendable en equipos de escritorio o si la laptop pasa conectada a la corriente.
+
+```bash
+sudo prime-select nvidia
 sudo reboot
 ```
 
-En modo `on-demand` CUDA sigue funcionando (CUDA no necesita que la NVIDIA maneje la pantalla), pero si algún visor OpenGL de Stereolabs se ve en negro, prueba el modo `nvidia`.
+Después de reiniciar:
+
+```bash
+glxinfo | grep "OpenGL vendor"   # debe decir: NVIDIA Corporation
+ZED_Diagnostic                    # ya sin variables ni alias
+```
+
+Para regresar al modo de ahorro de batería:
+
+```bash
+sudo prime-select on-demand
+sudo reboot
+```
+
+> **Si tienes `supergfxctl`** (laptops ASUS con asusctl), usa esa herramienta en lugar de `prime-select`, porque pueden interferir entre sí: `supergfxctl -s` muestra los modos disponibles; `supergfxctl -m Hybrid` equivale a la forma A y `supergfxctl -m AsusMuxDgpu` (si existe) a la forma B.
+>
+> **Si tras cambiar de modo la pantalla queda en negro:** presiona `Ctrl+Alt+F3`, inicia sesión y ejecuta `sudo prime-select on-demand && sudo reboot`.
+
+| | Forma A (`on-demand` + `nvrun`) | Forma B (`prime-select nvidia`) |
+|---|---|---|
+| Batería | ✅ Dura más | ❌ Dura menos |
+| Comodidad | Hay que anteponer `nvrun` a las herramientas | Todo funciona directo |
+| Cambia el sistema | No | Sí (requiere reiniciar) |
+| CUDA / Python / YOLO | Funciona igual | Funciona igual |
 
 ---
 

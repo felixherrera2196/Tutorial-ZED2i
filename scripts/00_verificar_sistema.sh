@@ -59,6 +59,24 @@ fi
 if lsmod | grep -q '^nouveau'; then
   aviso "El driver libre 'nouveau' está cargado"
 fi
+if command -v prime-select >/dev/null 2>&1; then
+  MODO=$(prime-select query 2>/dev/null)
+  echo "         Modo PRIME (gráficos híbridos): ${MODO:-?}"
+fi
+if command -v glxinfo >/dev/null 2>&1; then
+  GLV=$(glxinfo 2>/dev/null | grep "OpenGL vendor" | sed 's/.*: //')
+  if echo "$GLV" | grep -qi nvidia; then
+    ok "OpenGL usa la NVIDIA (${GLV})"
+  else
+    aviso "OpenGL usa '${GLV:-?}', no la NVIDIA. Las herramientas de Stereolabs pueden fallar:"
+    echo "         usa 'nvrun ZED_Diagnostic' o 'sudo prime-select nvidia' (capítulo 1.6)"
+    if __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia glxinfo 2>/dev/null | grep "OpenGL vendor" | grep -qi nvidia; then
+      ok "Con las variables de PRIME offload sí usa la NVIDIA (forma A del capítulo 1.6 funcionará)"
+    fi
+  fi
+else
+  aviso "glxinfo no instalado (sudo apt install mesa-utils) — no se pudo revisar OpenGL"
+fi
 if command -v mokutil >/dev/null 2>&1; then
   echo "         Secure Boot: $(mokutil --sb-state 2>/dev/null | head -n1)"
 fi

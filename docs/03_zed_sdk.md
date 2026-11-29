@@ -104,6 +104,14 @@ Las herramientas quedan en el `PATH`, así que puedes escribir `ZED_Diagnostic` 
 ZED_Diagnostic
 ```
 
+> 💻 **¿Laptop con gráficos híbridos?** Si ves `Errors occurred` y `OpenGL default GPU appears incorrect`, no es un problema de la instalación: OpenGL está usando la gráfica integrada. Ejecútalo así:
+>
+> ```bash
+> __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia ZED_Diagnostic
+> ```
+>
+> Para dejar un atajo (`nvrun`) o usar siempre la NVIDIA, ve al [capítulo 1.6](01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia).
+
 Presiona **Start**. Revisa que salgan en verde:
 
 - ZED SDK / CUDA / GPU
