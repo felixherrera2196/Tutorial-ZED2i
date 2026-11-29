@@ -2,6 +2,8 @@
   <img src="docs/img/logo_uat.png" alt="Universidad Autónoma de Tamaulipas" height="90">
   &nbsp;&nbsp;&nbsp;&nbsp;
   <img src="docs/img/logo_fic.jpg" alt="Facultad de Ingeniería y Ciencias" height="90">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/img/logo_ieee.jpg" alt="IEEE" height="70">
 </p>
 
 # ZED 2i desde cero — Tutorial paso a paso (en español)
@@ -159,4 +161,4 @@ Este tutorial forma parte de su trabajo doctoral en visión por computadora apli
 
 MIT — ver [LICENSE](LICENSE). La licencia aplica al código y a la documentación de este repositorio.
 
-Los logotipos de la Universidad Autónoma de Tamaulipas y de la Facultad de Ingeniería y Ciencias (`docs/img/`) son propiedad de sus respectivas instituciones y **no** están cubiertos por la licencia MIT. ZED, ZED SDK y ZED 2i son marcas de Stereolabs; este repositorio no es oficial de Stereolabs.
+Los logotipos de la Universidad Autónoma de Tamaulipas, de la Facultad de Ingeniería y Ciencias y de IEEE (`docs/img/`) son propiedad de sus respectivas instituciones y **no** están cubiertos por la licencia MIT. El logotipo de IEEE indica la membresía del autor; este tutorial no es una publicación oficial de IEEE. ZED, ZED SDK y ZED 2i son marcas de Stereolabs; este repositorio no es oficial de Stereolabs.
