@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="docs/img/logo_uat.png" alt="Universidad Autónoma de Tamaulipas" height="90">
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/img/logo_fic.jpg" alt="Facultad de Ingeniería y Ciencias" height="90">
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/img/logo_ieee.jpg" alt="IEEE" height="90">
+  <img src="docs/img/logo_uat.png" alt="Universidad Autónoma de Tamaulipas" height="80">
+  &nbsp;
+  <img src="docs/img/logo_fic.jpg" alt="Facultad de Ingeniería y Ciencias" height="80">
+  &nbsp;
+  <img src="docs/img/logo_ieee.jpg" alt="IEEE" height="80">
 </p>
 
 # ZED 2i desde cero — Tutorial paso a paso (en español)
