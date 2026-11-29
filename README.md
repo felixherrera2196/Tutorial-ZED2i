@@ -6,8 +6,8 @@
 
 # ZED 2i desde cero — Tutorial paso a paso (en español)
 
-**Autor:** M. C. Felix Alejandro Herrera Atilano
-Maestría en Ciencias e Ingeniería de Datos
+**Autor:** M. C. Felix Alejandro Herrera Atilano<br>
+Maestría en Ciencias e Ingeniería de Datos<br>
 Facultad de Ingeniería y Ciencias · Universidad Autónoma de Tamaulipas
 
 Guía práctica para poner a funcionar una cámara estéreo **Stereolabs ZED 2i** desde una PC con Ubuntu recién instalada hasta un **detector YOLO en Python que te dice dónde está cada objeto en 3D** (X, Y, Z en metros).
@@ -145,8 +145,8 @@ Windows 10/11: ver el [anexo](docs/anexo_windows.md) (solo como referencia; la p
 
 ## Autor
 
-**M. C. Felix Alejandro Herrera Atilano**
-Maestría en Ciencias e Ingeniería de Datos
+**M. C. Felix Alejandro Herrera Atilano**<br>
+Maestría en Ciencias e Ingeniería de Datos<br>
 Facultad de Ingeniería y Ciencias (FIC) — Universidad Autónoma de Tamaulipas (UAT)
 
 ## Licencia
