@@ -8,7 +8,8 @@
 
 **Autor:** M. C. Felix Alejandro Herrera Atilano<br>
 Maestría en Ciencias e Ingeniería de Datos<br>
-Facultad de Ingeniería y Ciencias · Universidad Autónoma de Tamaulipas
+Facultad de Ingeniería y Ciencias · Universidad Autónoma de Tamaulipas<br>
+IEEE Graduate Student Member · Sección Monterrey (R9) · IEEE Robotics and Automation Society · IEEE Computational Intelligence Society
 
 Guía práctica para poner a funcionar una cámara estéreo **Stereolabs ZED 2i** desde una PC con Ubuntu recién instalada hasta un **detector YOLO en Python que te dice dónde está cada objeto en 3D** (X, Y, Z en metros).
 
@@ -147,7 +148,8 @@ Windows 10/11: ver el [anexo](docs/anexo_windows.md) (solo como referencia; la p
 
 **M. C. Felix Alejandro Herrera Atilano**<br>
 Maestría en Ciencias e Ingeniería de Datos<br>
-Facultad de Ingeniería y Ciencias (FIC) — Universidad Autónoma de Tamaulipas (UAT)
+Facultad de Ingeniería y Ciencias (FIC) — Universidad Autónoma de Tamaulipas (UAT)<br>
+IEEE Graduate Student Member · Sección Monterrey (R9) · IEEE Robotics and Automation Society · IEEE Computational Intelligence Society
 
 ## Licencia
 
