@@ -162,6 +162,32 @@ sudo reboot
 
 En este modo **sí puedes** seguir usando los scripts de Python (capítulos 6 y 7).
 
+### Alternativa sin reiniciar: el atajo `nvrun` (⚠️ puede fallar)
+
+Existe una forma de forzar la NVIDIA **solo para un programa**, sin cambiar de modo ni reiniciar (*PRIME render offload*):
+
+```bash
+__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia ZED_Depth_Viewer
+```
+
+Y se puede guardar como atajo (una sola vez):
+
+```bash
+echo "alias nvrun='__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia'" >> ~/.bashrc
+source ~/.bashrc
+nvrun ZED_Depth_Viewer
+```
+
+> ⚠️ **No es confiable con todas las herramientas.** En nuestra prueba (ASUS ROG, RTX 4060, Ubuntu 24.04 en Xorg):
+>
+> | Herramienta | Con `nvrun` |
+> |-------------|-------------|
+> | `ZED_Diagnostic` | ✅ Funcionó |
+> | `ZED_Depth_Viewer` | ✅ Funcionó |
+> | `ZED_Explorer` | ❌ **La ventana parpadeaba** (cuadros negros intermitentes); ni `__GL_SYNC_TO_VBLANK=1` lo arregló |
+>
+> Además, cuando algo se ve raro con `nvrun` es difícil saber si el problema es la cámara o el atajo, y eso hace perder tiempo diagnosticando. **Por eso recomendamos cambiar de modo con `prime-select` (pasos 2 y 3)** en lugar de usar el atajo. Úsalo solo para algo rápido y, si cualquier ventana falla o parpadea, cambia de modo.
+
 ### Notas
 
 - `prime-select` **siempre requiere reiniciar** para que el cambio se aplique.

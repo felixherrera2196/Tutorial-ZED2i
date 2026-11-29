@@ -137,6 +137,8 @@ Las herramientas quedan en el `PATH`, así que puedes escribir `ZED_Diagnostic` 
 > ```
 >
 > PC de escritorio o una sola GPU: ignora esto. Detalles en el [capítulo 1.6](01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia).
+>
+> 💡 También existe un atajo sin reiniciar (`nvrun`, ver capítulo 1.6), pero **puede fallar**: en nuestra prueba `ZED_Explorer` parpadeaba con él. **Es mejor cambiar de modo con `prime-select`** como se indica arriba.
 
 1. Conecta la ZED 2i a un puerto **USB 3**.
 2. Verifica que Linux la ve:
