@@ -121,6 +121,23 @@ Las herramientas quedan en el `PATH`, así que puedes escribir `ZED_Diagnostic` 
 
 ## 3.4 Primera conexión de la cámara
 
+> 🔀 **Laptop con dos GPUs (Intel/AMD + NVIDIA) — ANTES de usar estas herramientas, cambia a la gráfica NVIDIA** (requiere reiniciar):
+>
+> ```bash
+> prime-select query          # si ya dice "nvidia", sáltate los dos comandos siguientes
+> sudo prime-select nvidia
+> sudo reboot
+> ```
+>
+> **Cuando termines** y quieras ahorrar batería, regresa al modo de ahorro:
+>
+> ```bash
+> sudo prime-select on-demand
+> sudo reboot
+> ```
+>
+> PC de escritorio o una sola GPU: ignora esto. Detalles en el [capítulo 1.6](01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia).
+
 1. Conecta la ZED 2i a un puerto **USB 3**.
 2. Verifica que Linux la ve:
 
@@ -139,22 +156,7 @@ Las herramientas quedan en el `PATH`, así que puedes escribir `ZED_Diagnostic` 
 ZED_Diagnostic
 ```
 
-> 💻 **¿Laptop con gráficos híbridos?** Si ves `Errors occurred` y `OpenGL default GPU appears incorrect`, no es un problema de la instalación: OpenGL está usando la gráfica integrada. Ejecútalo así:
->
-> ```bash
-> __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia ZED_Diagnostic
-> ```
->
->
-> Para no escribir eso cada vez, crea **una sola vez** el atajo `nvrun`:
->
-> ```bash
-> echo "alias nvrun='__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia'" >> ~/.bashrc
-> source ~/.bashrc
-> nvrun ZED_Diagnostic
-> ```
->
-> (o `bash scripts/05_crear_alias_nvrun.sh`). Para usar siempre la NVIDIA en lugar del atajo, ve al [capítulo 1.6](01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia).
+> 🔀 **Gráfica:** necesitas la NVIDIA activa (`prime-select query` → `nvidia`). Si dice `on-demand`: `sudo prime-select nvidia && sudo reboot` ([cap. 1.6](01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia)). Si aparece `Errors occurred` + `OpenGL default GPU appears incorrect`, es justo porque no cambiaste de gráfica: la instalación está bien.
 
 Presiona **Start**. Revisa que salgan en verde:
 

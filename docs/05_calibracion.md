@@ -18,6 +18,8 @@ Un error pequeño en la calibración = error grande en distancia, sobre todo lej
 
 ## 5.2 Buenas noticias: la ZED 2i viene calibrada de fábrica
 
+> 🔀 **Gráfica:** necesitas la NVIDIA activa (`prime-select query` → `nvidia`). Si dice `on-demand`: `sudo prime-select nvidia && sudo reboot` ([cap. 1.6](01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia)).
+
 **Cada ZED sale calibrada de fábrica** y esa calibración suele ser *más precisa* que una hecha por el usuario. Normalmente **no necesitas recalibrar**. Lo que sí debes hacer es asegurarte de que el SDK tenga el archivo correcto.
 
 ### Paso a paso: verificar el archivo de calibración
@@ -72,6 +74,8 @@ Solo si tienes una razón concreta:
 
 ## 5.5 Recalibrar con ZED Calibration (paso a paso)
 
+> 🔀 **Gráfica:** necesitas la NVIDIA activa (`prime-select query` → `nvidia`). Si dice `on-demand`: `sudo prime-select nvidia && sudo reboot` ([cap. 1.6](01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia)).
+
 > ⚠️ Guardar **sobrescribe** tu `SNxxxxxxx.conf`. Haz respaldo antes:
 >
 > ```bash
@@ -113,6 +117,8 @@ Solo si tienes una razón concreta:
 
 ## 5.6 Calibración de la IMU (opcional)
 
+> 🔀 **Gráfica:** necesitas la NVIDIA activa (`prime-select query` → `nvidia`). Si dice `on-demand`: `sudo prime-select nvidia && sudo reboot` ([cap. 1.6](01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia)).
+
 La IMU de la ZED 2i también viene calibrada. Si notas *drift* del giroscopio (la orientación "se va" con la cámara quieta), puedes recalibrar el sesgo:
 
 ```bash
@@ -122,6 +128,8 @@ ZED_Calibration --cimu        # calibración estática: deja la cámara QUIETA s
 El **magnetómetro** sí conviene calibrarlo en el lugar de uso (las estructuras metálicas lo afectan): en `ZED_Sensor_Viewer` hay una opción de calibración del magnetómetro; se hace girando la cámara en todas direcciones. Solo importa si vas a usar el rumbo magnético.
 
 ## 5.7 Alternativa avanzada: calibrar con OpenCV y tablero de ajedrez
+
+> 🔀 **Gráfica:** necesitas la NVIDIA activa (`prime-select query` → `nvidia`). Si dice `on-demand`: `sudo prime-select nvidia && sudo reboot` ([cap. 1.6](01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia)).
 
 Stereolabs mantiene un repositorio con herramientas de calibración basadas en OpenCV: <https://github.com/stereolabs/zed-opencv-calibration>. Útil si quieres control total o un reporte de error de reproyección.
 

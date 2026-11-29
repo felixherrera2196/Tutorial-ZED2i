@@ -2,6 +2,8 @@
 
 Objetivo: detectar objetos con **YOLO (Ultralytics)** en la imagen izquierda de la ZED y, usando la **nube de puntos**, saber **dónde está cada objeto en el espacio** (X, Y, Z en metros) y a qué distancia.
 
+> 🔀 **Gráfica:** para los scripts de Python **no hace falta cambiar de gráfica**: funcionan igual en `on-demand` (ahorro de batería) que en `nvidia`, porque usan CUDA (siempre la NVIDIA) y ventanas de OpenCV. Si alguna ventana se viera en negro, cambia a `nvidia` como en el capítulo 1.6.
+
 ## 7.1 La idea en un dibujo
 
 ```

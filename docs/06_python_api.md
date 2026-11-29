@@ -2,6 +2,8 @@
 
 `pyzed` es la librería de Python de Stereolabs. Es un *wrapper* del SDK en C++, así que **debe coincidir con la versión del ZED SDK instalada**. Por eso no se instala con un simple `pip install pyzed` desde PyPI: se instala con el script `get_python_api.py` que viene con el SDK.
 
+> 🔀 **Gráfica:** para los scripts de Python **no hace falta cambiar de gráfica**: funcionan igual en `on-demand` (ahorro de batería) que en `nvidia`, porque usan CUDA (siempre la NVIDIA) y ventanas de OpenCV. Si alguna ventana se viera en negro, cambia a `nvidia` como en el capítulo 1.6.
+
 ## 6.1 Crear un entorno virtual (recomendado)
 
 Un *venv* evita choques entre paquetes del sistema y los de YOLO/PyTorch.

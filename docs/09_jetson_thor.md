@@ -13,7 +13,7 @@ Este capítulo es para cuando el proyecto ya funciona en la PC/laptop (capítulo
 | CUDA | 13.x (capítulo 2) | **CUDA 13.2, viene con JetPack. No lo instales.** |
 | TensorRT | Lo trae el SDK | Viene con JetPack |
 | ZED SDK | 5.5.1 para "Ubuntu 24 / CUDA 13 / TensorRT 10" | **5.5 para "JetPack 7.2 (L4T 39.2)"** |
-| Gráficos híbridos (`nvrun`, `prime-select`) | Solo laptops | **No aplica** (una sola GPU) |
+| Cambio de gráfica (`prime-select`) | Solo laptops con dos GPUs | **No aplica** (una sola GPU) |
 | Modo de energía | — | Hay que ponerlo en máximo rendimiento (9.3) |
 | PyTorch | `pip install` normal | Puede requerir ruedas especiales (9.6) |
 | Modelos YOLO `.engine` (TensorRT) | Se exportan en la PC | **Se vuelven a exportar en la Thor** |

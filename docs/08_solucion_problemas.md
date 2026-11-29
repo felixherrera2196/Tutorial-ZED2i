@@ -35,29 +35,18 @@ glxinfo | grep "OpenGL vendor"   # dice Intel/AMD → ese es el problema
 prime-select query               # normalmente: on-demand
 ```
 
-Dos soluciones (detalle en el [capítulo 1.6](01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia)):
+Solución: **cambia a la gráfica NVIDIA** antes de usar las herramientas (detalle en el [capítulo 1.6](01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia)):
 
-- **A — Conservar batería:** ejecutar las herramientas forzando la NVIDIA solo para ese programa:
+```bash
+sudo prime-select nvidia
+sudo reboot
+```
 
-  ```bash
-  __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia ZED_Diagnostic
-  ```
-
-  Atajo para no escribirlo cada vez (se crea una sola vez):
-
-  ```bash
-  echo "alias nvrun='__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia'" >> ~/.bashrc
-  source ~/.bashrc
-  nvrun ZED_Diagnostic      # nvrun ZED_Explorer, nvrun ZED_Depth_Viewer, ...
-  ```
-
-  (o `bash scripts/05_crear_alias_nvrun.sh`)
-
-- **B — Siempre NVIDIA:** `sudo prime-select nvidia && sudo reboot` (para volver: `sudo prime-select on-demand && sudo reboot`).
+Cuando termines y quieras ahorrar batería: `sudo prime-select on-demand && sudo reboot`.
 
 ### Las herramientas de Stereolabs se ven en negro, se cierran al abrir o **parpadean**
 
-Misma causa que el punto anterior (OpenGL en la gráfica integrada). Ábrelas con `nvrun` (con ZED_Depth_Viewer y ZED_Diagnostic funciona bien). Si **con `nvrun` la ventana parpadea** (cuadros negros intermitentes; nos pasó con ZED_Explorer), `__GL_SYNC_TO_VBLANK=1` no lo arregla: usa la forma B (`sudo prime-select nvidia && sudo reboot`) mientras trabajes con las herramientas, y regresa a `on-demand` después.
+Misma causa que el punto anterior (OpenGL en la gráfica integrada) y misma solución: `sudo prime-select nvidia && sudo reboot`. Verifica con `glxinfo | grep "OpenGL vendor"` → debe decir `NVIDIA Corporation`.
 
 ### Pantalla negra tras instalar el driver
 

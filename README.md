@@ -49,8 +49,7 @@ Tutorial-ZED2i/
 │   ├── 01_instalar_driver_nvidia.sh
 │   ├── 02_instalar_cuda.sh
 │   ├── 03_instalar_zed_sdk.sh
-│   ├── 04_crear_entorno_python.sh
-│   └── 05_crear_alias_nvrun.sh   ← atajo nvrun para laptops con gráficos híbridos
+│   └── 04_crear_entorno_python.sh
 └── python/                    ← ejemplos en Python
     ├── requirements.txt
     ├── zed_comun.py           ← funciones compartidas (abrir cámara, args, etc.)
@@ -71,9 +70,9 @@ git clone https://github.com/felixherrera2196/Tutorial-ZED2i.git && cd Tutorial-
 bash scripts/00_verificar_sistema.sh          # ¿qué tengo instalado?
 bash scripts/01_instalar_driver_nvidia.sh     # driver (reinicia después)
 bash scripts/02_instalar_cuda.sh 13.0         # opcional: el instalador del ZED SDK puede instalar CUDA 13 por ti
+# (laptop con 2 GPUs) sudo prime-select nvidia && sudo reboot   ← antes de usar las herramientas de Stereolabs
 bash scripts/03_instalar_zed_sdk.sh ~/Descargas/ZED_SDK_Ubuntu24_cuda13.0_tensorrt10.13_v5.5.1.zstd.run
 bash scripts/04_crear_entorno_python.sh       # venv + pyzed + ultralytics + opencv
-bash scripts/05_crear_alias_nvrun.sh          # solo laptops con 2 GPUs: atajo "nvrun" (cap. 1.6)
 
 source ~/zed_venv/bin/activate
 cd python
@@ -83,19 +82,24 @@ python 05_yolo_ubicacion_3d.py
 
 ## 💻 ¿Laptop con dos GPUs (Intel/AMD + NVIDIA)?
 
-Si `ZED_Diagnostic` dice `Errors occurred` / `OpenGL default GPU appears incorrect`, tu instalación está bien: las herramientas gráficas están usando la gráfica integrada. Crea una vez el atajo `nvrun` y ábrelas con él:
+Las **herramientas de Stereolabs** (capítulos 3, 4 y 5) necesitan la gráfica NVIDIA activa. Si no, `ZED_Diagnostic` dice `Errors occurred` / `OpenGL default GPU appears incorrect` o `ZED_Explorer` parpadea (tu instalación está bien; solo falta cambiar de gráfica).
+
+**Antes de usar las herramientas:**
 
 ```bash
-echo "alias nvrun='__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia'" >> ~/.bashrc
-source ~/.bashrc
-
-nvrun ZED_Diagnostic
-nvrun ZED_Depth_Viewer
+prime-select query          # si ya dice "nvidia", no hagas nada
+sudo prime-select nvidia
+sudo reboot
 ```
 
-> Con `nvrun` funcionan ZED_Diagnostic y ZED_Depth_Viewer. ZED_Explorer puede parpadear: para esa usa temporalmente `sudo prime-select nvidia`.
+**Al terminar, para ahorrar batería:**
 
-Así conservas la batería (modo `on-demand`). La alternativa de usar siempre la NVIDIA (`sudo prime-select nvidia`) y todos los detalles están en el [capítulo 1.6](docs/01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia).
+```bash
+sudo prime-select on-demand
+sudo reboot
+```
+
+Los **scripts de Python** (capítulos 6 y 7) funcionan en cualquiera de los dos modos. Cada capítulo tiene un recuadro 🔀 que te dice si necesitas cambiar. Detalles en el [capítulo 1.6](docs/01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia).
 
 ## Configuración oficial del proyecto (no la cambies)
 

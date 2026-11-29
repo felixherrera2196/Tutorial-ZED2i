@@ -15,19 +15,30 @@ Todas están en `/usr/local/zed/tools/` y se abren desde la terminal por su nomb
 | ZED Calibration | `ZED_Calibration` | Recalibrar (ver capítulo 5) |
 | ZED360 | `ZED360` | Calibrar sistemas de varias cámaras (Fusion) — no lo necesitas con una sola |
 
-> 💻 **Laptops con dos GPUs (modo `on-demand`):** estas herramientas usan OpenGL. Si fallan, se ven en negro o `ZED_Diagnostic` dice `OpenGL default GPU appears incorrect`, ábrelas con el atajo `nvrun` (ej. `nvrun ZED_Depth_Viewer`) o cambia a `prime-select nvidia`. `nvrun ZED_Depth_Viewer` y `nvrun ZED_Diagnostic` funcionan bien; **si con `nvrun` alguna ventana parpadea** (nos pasó solo con ZED_Explorer), usa `sudo prime-select nvidia && sudo reboot` mientras la uses. Si aún no tienes el atajo, créalo una vez con:
+> 🔀 **Laptop con dos GPUs (Intel/AMD + NVIDIA) — ANTES de usar estas herramientas, cambia a la gráfica NVIDIA** (requiere reiniciar):
 >
 > ```bash
-> echo "alias nvrun='__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia'" >> ~/.bashrc
-> source ~/.bashrc
+> prime-select query          # si ya dice "nvidia", sáltate los dos comandos siguientes
+> sudo prime-select nvidia
+> sudo reboot
 > ```
-> Las dos formas están explicadas paso a paso en el [capítulo 1.6](01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia).
+>
+> **Cuando termines** y quieras ahorrar batería, regresa al modo de ahorro:
+>
+> ```bash
+> sudo prime-select on-demand
+> sudo reboot
+> ```
+>
+> PC de escritorio o una sola GPU: ignora esto. Detalles en el [capítulo 1.6](01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia).
 
 > Según la versión del SDK, algunas herramientas pueden cambiar de nombre o fusionarse (p. ej. ZED Studio integra funciones de Explorer). Lista lo que tienes con `ls /usr/local/zed/tools`.
 
 ---
 
 ## 4.1 ZED Explorer / ZED Studio — ¿se ve la imagen?
+
+> 🔀 **Gráfica:** necesitas la NVIDIA activa (`prime-select query` → `nvidia`). Si dice `on-demand`: `sudo prime-select nvidia && sudo reboot` ([cap. 1.6](01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia)).
 
 **Paso a paso:**
 
@@ -59,6 +70,8 @@ También puedes grabar con el script `python/04_grabar_svo.py` (capítulo 6).
 
 ## 4.2 ZED Depth Viewer — ¿funciona la profundidad?
 
+> 🔀 **Gráfica:** necesitas la NVIDIA activa (`prime-select query` → `nvidia`). Si dice `on-demand`: `sudo prime-select nvidia && sudo reboot` ([cap. 1.6](01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia)).
+
 1. Ejecuta `ZED_Depth_Viewer`.
 2. Verás la imagen, el **mapa de profundidad** (blanco = cerca, negro = lejos) y la **nube de puntos 3D** (gírala con el mouse).
 3. Prueba los **modos de profundidad**:
@@ -78,6 +91,8 @@ También puedes grabar con el script `python/04_grabar_svo.py` (capítulo 6).
 
 ## 4.3 ZED Sensor Viewer — ¿funcionan los sensores?
 
+> 🔀 **Gráfica:** necesitas la NVIDIA activa (`prime-select query` → `nvidia`). Si dice `on-demand`: `sudo prime-select nvidia && sudo reboot` ([cap. 1.6](01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia)).
+
 1. Ejecuta `ZED_Sensor_Viewer`.
 2. Mueve y gira la cámara: deben reaccionar las gráficas de **aceleración** y **velocidad angular**; la orientación 3D debe seguir tus movimientos.
 3. Con la cámara quieta y horizontal, la aceleración en el eje vertical debe ser ≈ **9.8 m/s²** (gravedad).
@@ -86,6 +101,8 @@ También puedes grabar con el script `python/04_grabar_svo.py` (capítulo 6).
 Si no aparecen datos de sensores → faltan reglas *udev* o no reiniciaste tras instalar el SDK (capítulo 8).
 
 ## 4.4 ZEDfu — mapeo 3D (opcional, pero impresiona)
+
+> 🔀 **Gráfica:** necesitas la NVIDIA activa (`prime-select query` → `nvidia`). Si dice `on-demand`: `sudo prime-select nvidia && sudo reboot` ([cap. 1.6](01_driver_nvidia.md#16-laptops-con-gráficos-híbridos-intelamd--nvidia)).
 
 1. Ejecuta `ZEDfu`.
 2. Elige *Mesh* o *Fused Point Cloud* y presiona **Start**.

@@ -106,14 +106,18 @@ lsmod | grep nouveau   # no debe imprimir nada
 
 ## 1.6 Laptops con gráficos híbridos (Intel/AMD + NVIDIA)
 
-Muchas laptops (por ejemplo ASUS ROG, Legion, Omen, etc.) tienen **dos GPUs**: la integrada (Intel/AMD) y la NVIDIA. En Ubuntu, por defecto quedan en modo **`on-demand`**: la pantalla y las ventanas se dibujan con la integrada y la NVIDIA solo se usa cuando se le pide.
+Muchas laptops (por ejemplo ASUS ROG, Legion, Omen, etc.) tienen **dos GPUs**: la integrada (Intel/AMD) y la NVIDIA. En Ubuntu, por defecto quedan en modo **`on-demand`**: la pantalla y las ventanas se dibujan con la integrada (ahorra batería) y la NVIDIA solo se usa cuando se le pide.
 
 **¿Afecta a la ZED?**
 
-- **CUDA (profundidad, YOLO, Python): NO.** CUDA siempre usa la NVIDIA, sin importar el modo.
-- **Herramientas gráficas de Stereolabs (OpenGL): SÍ.** `ZED_Diagnostic`, `ZED_Explorer`, `ZED_Depth_Viewer`, `ZEDfu`, etc. pueden fallar o verse en negro si OpenGL usa la integrada.
+| Qué vas a usar | ¿Hay que cambiar a la gráfica NVIDIA? |
+|----------------|----------------------------------------|
+| **Herramientas de Stereolabs** (`ZED_Diagnostic`, `ZED_Explorer`, `ZED_Depth_Viewer`, `ZED_Sensor_Viewer`, `ZEDfu`, `ZED_Calibration`) — capítulos 3, 4 y 5 | ✅ **Sí.** Usan OpenGL y en `on-demand` fallan o parpadean |
+| **Scripts de Python** (`pyzed`, YOLO, OpenCV) — capítulos 6 y 7 | ❌ No hace falta: usan CUDA (siempre la NVIDIA) |
 
-### Síntoma típico
+En cada capítulo del tutorial verás un recuadro 🔀 que te indica si debes cambiar de gráfica antes de seguir.
+
+### Síntoma típico si no cambias
 
 ```text
 $ ZED_Diagnostic
@@ -123,117 +127,51 @@ run "sudo prime-select nvidia" if applicable, then reboot.
 "glxinfo | grep "OpenGL vendor"" should output "NVIDIA"
 ```
 
-### Paso 1 — Confirmar el modo actual
+o la ventana de `ZED_Explorer` **parpadea** (cuadros negros intermitentes).
+
+### Paso 1 — Ver en qué modo estás
 
 ```bash
-sudo apt -y install mesa-utils            # trae el comando glxinfo
-glxinfo | grep "OpenGL vendor"            # "Intel" o "AMD" → OpenGL NO está usando la NVIDIA
+sudo apt -y install mesa-utils            # trae el comando glxinfo (solo la primera vez)
 prime-select query                        # on-demand | nvidia | intel
-supergfxctl -g 2>/dev/null                # solo existe si instalaste las herramientas de ASUS (asusctl/supergfxctl)
+glxinfo | grep "OpenGL vendor"            # "Intel"/"AMD" → NO estás en la NVIDIA
 ```
 
-Si `OpenGL vendor` dice **Intel/AMD**, elige una de las dos formas siguientes.
-
-### Forma A — Seguir en `on-demand` (ahorra batería) y usar la NVIDIA solo cuando haga falta ✅ recomendada en laptop
-
-No cambias nada del sistema: antepones dos variables al comando para que **ese programa** use la NVIDIA.
-
-**Paso A.1** — Probarlo:
-
-```bash
-__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia ZED_Diagnostic
-```
-
-Si así sale sin errores, tu instalación está bien.
-
-**Paso A.2** — Crear el atajo **`nvrun`** para no escribir las variables cada vez. Se hace **una sola vez** y queda guardado en `~/.bashrc` (todas las terminales nuevas lo tendrán).
-
-Opción 1, con el script del repo (no lo duplica si ya existe):
-
-```bash
-bash scripts/05_crear_alias_nvrun.sh
-source ~/.bashrc
-```
-
-Opción 2, a mano:
-
-```bash
-echo "alias nvrun='__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia'" >> ~/.bashrc
-source ~/.bashrc
-```
-
-Verifica que exista:
-
-```bash
-type nvrun     # debe decir: nvrun is aliased to `__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia'
-```
-
-**Paso A.3** — Usarlo con cualquier herramienta:
-
-```bash
-nvrun ZED_Diagnostic
-nvrun ZED_Explorer          # o ZED_Studio
-nvrun ZED_Depth_Viewer
-nvrun ZED_Sensor_Viewer
-nvrun ZEDfu
-nvrun ZED_Calibration
-```
-
-Comprobación (debe decir NVIDIA):
-
-```bash
-nvrun glxinfo | grep "OpenGL vendor"
-```
-
-> ✅ **Probado en nuestra laptop** (ASUS ROG, RTX 4060, Ubuntu 24.04 en Xorg):
->
-> | Herramienta | Con `nvrun` (forma A) |
-> |-------------|------------------------|
-> | `nvrun ZED_Diagnostic` | ✅ Funciona |
-> | `nvrun ZED_Depth_Viewer` | ✅ Funciona — **úsalo así**, el atajo sirve |
-> | `nvrun ZED_Explorer` | ⚠️ La ventana parpadea (cuadros negros intermitentes) |
->
-> Para **ZED_Explorer** agregar `__GL_SYNC_TO_VBLANK=1` **no** lo arregló; con la **forma B** el parpadeo desaparece. Recomendación: usa `nvrun` para todo, y solo si necesitas ZED_Explorer (o alguna herramienta parpadea) cambia temporalmente a la forma B y luego regresa a `on-demand` para ahorrar batería.
-
-> Los scripts de Python del tutorial **no necesitan** `nvrun`: usan CUDA (siempre NVIDIA) y las ventanas de OpenCV no dependen de OpenGL. Si algún día una ventana de un script se ve en negro, puedes correrlo igual: `nvrun python 05_yolo_ubicacion_3d.py`.
-
-### Forma B — Usar SIEMPRE la NVIDIA (más simple, gasta más batería)
-
-Recomendable en equipos de escritorio o si la laptop pasa conectada a la corriente.
+### Paso 2 — Cambiar a la gráfica NVIDIA (antes de usar las herramientas de Stereolabs)
 
 ```bash
 sudo prime-select nvidia
 sudo reboot
 ```
 
-Después de reiniciar:
+Después de reiniciar, verifica:
 
 ```bash
-glxinfo | grep "OpenGL vendor"   # debe decir: NVIDIA Corporation
-ZED_Diagnostic                    # ya sin variables ni alias
+prime-select query                # debe decir: nvidia
+glxinfo | grep "OpenGL vendor"    # debe decir: NVIDIA Corporation
 ```
 
-Para regresar al modo de ahorro de batería:
+Ya puedes abrir las herramientas normalmente (`ZED_Diagnostic`, `ZED_Depth_Viewer`, `ZED_Explorer`, ...).
+
+### Paso 3 — Regresar al modo de ahorro de batería (cuando termines)
 
 ```bash
 sudo prime-select on-demand
 sudo reboot
 ```
 
-> **Si tienes `supergfxctl`** (laptops ASUS con asusctl), usa esa herramienta en lugar de `prime-select`, porque pueden interferir entre sí: `supergfxctl -s` muestra los modos disponibles; `supergfxctl -m Hybrid` equivale a la forma A y `supergfxctl -m AsusMuxDgpu` (si existe) a la forma B.
->
-> **Si tras cambiar de modo la pantalla queda en negro:** presiona `Ctrl+Alt+F3`, inicia sesión y ejecuta `sudo prime-select on-demand && sudo reboot`.
+En este modo **sí puedes** seguir usando los scripts de Python (capítulos 6 y 7).
 
-| | Forma A (`on-demand` + `nvrun`) | Forma B (`prime-select nvidia`) |
-|---|---|---|
-| Batería | ✅ Dura más | ❌ Dura menos |
-| Comodidad | Hay que anteponer `nvrun` a las herramientas | Todo funciona directo |
-| Herramientas de Stereolabs | ✅ Diagnostic y Depth Viewer; ⚠️ ZED_Explorer puede parpadear | ✅ Todas sin parpadeo |
-| Cambia el sistema | No | Sí (requiere reiniciar) |
-| CUDA / Python / YOLO | Funciona igual | Funciona igual |
+### Notas
+
+- `prime-select` **siempre requiere reiniciar** para que el cambio se aplique.
+- En PC de escritorio (una sola GPU) nada de esto aplica.
+- **Si tienes `supergfxctl`** (laptops ASUS con asusctl), usa esa herramienta en lugar de `prime-select`, porque pueden interferir entre sí: `supergfxctl -s` muestra los modos; `supergfxctl -m AsusMuxDgpu` (si existe) equivale a `nvidia` y `supergfxctl -m Hybrid` a `on-demand`.
+- **Si tras cambiar de modo la pantalla queda en negro:** presiona `Ctrl+Alt+F3`, inicia sesión y ejecuta `sudo prime-select on-demand && sudo reboot`.
+- **Probado** en ASUS ROG Strix G16 (RTX 4060 Laptop), Ubuntu 24.04 en Xorg: en `on-demand`, `ZED_Diagnostic` daba el error de OpenGL y `ZED_Explorer` parpadeaba; con `prime-select nvidia` todo funcionó sin problemas.
 
 ---
 
-✅ **Listo para continuar cuando:** `nvidia-smi` muestra tu GPU, driver 580 o superior y `CUDA Version: 13.x`.
+✅ **Listo para continuar cuando:** `nvidia-smi` muestra tu GPU, driver 580 o superior y `CUDA Version: 13.x`. En laptop con dos GPUs, ya sabes cambiar de gráfica (1.6).
 
 ➡️ Siguiente: [2. CUDA](02_cuda.md)

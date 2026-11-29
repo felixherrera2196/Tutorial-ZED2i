@@ -69,11 +69,8 @@ if command -v glxinfo >/dev/null 2>&1; then
     ok "OpenGL usa la NVIDIA (${GLV})"
   else
     aviso "OpenGL usa '${GLV:-?}', no la NVIDIA. Las herramientas de Stereolabs pueden fallar:"
-    echo "         usa 'nvrun ZED_Diagnostic' (crea el atajo con: bash scripts/05_crear_alias_nvrun.sh)"
-    echo "         o 'sudo prime-select nvidia' (capítulo 1.6)"
-    if __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia glxinfo 2>/dev/null | grep "OpenGL vendor" | grep -qi nvidia; then
-      ok "Con las variables de PRIME offload sí usa la NVIDIA (forma A del capítulo 1.6 funcionará)"
-    fi
+    echo "         antes de usarlas: sudo prime-select nvidia && sudo reboot   (capítulo 1.6)"
+    echo "         (los scripts de Python funcionan igual en este modo)"
   fi
 else
   aviso "glxinfo no instalado (sudo apt install mesa-utils) — no se pudo revisar OpenGL"
