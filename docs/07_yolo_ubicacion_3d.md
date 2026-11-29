@@ -55,7 +55,98 @@ y en la terminal:
 
 Teclas: `q` o `Esc` para salir, `p` para pausar.
 
-### Opciones útiles
+### Sin el repositorio: detector mínimo en un solo archivo
+
+Si no descargaste el repositorio, crea este archivo. Hace lo mismo que `05_yolo_ubicacion_3d.py` (detecta con YOLO y calcula X, Y, Z y la distancia de cada objeto con la mediana de la nube de puntos), pero sin opciones extra:
+
+```python
+# yolo_zed.py — YOLO + ZED 2i: detecta objetos y calcula su posición 3D (X, Y, Z en metros). q = salir
+import cv2
+import numpy as np
+import pyzed.sl as sl
+from ultralytics import YOLO
+
+# 1) Abrir la cámara (origen en el lente izquierdo: X derecha, Y abajo, Z adelante)
+zed = sl.Camera()
+init = sl.InitParameters()
+init.camera_resolution = sl.RESOLUTION.HD720
+init.camera_fps = 30
+init.depth_mode = sl.DEPTH_MODE.NEURAL
+init.coordinate_units = sl.UNIT.METER
+if zed.open(init) != sl.ERROR_CODE.SUCCESS:
+    print("No se pudo abrir la cámara")
+    exit(1)
+
+# 2) Cargar YOLO una sola vez (la primera vez descarga el modelo)
+modelo = YOLO("yolo26n.pt")
+
+runtime = sl.RuntimeParameters()
+imagen, nube_zed = sl.Mat(), sl.Mat()
+
+def posicion_3d(nube, x1, y1, x2, y2):
+    """Mediana de los puntos 3D válidos en la mitad central de la caja."""
+    cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
+    w, h = (x2 - x1) / 4, (y2 - y1) / 4
+    zona = nube[int(cy - h):int(cy + h) + 1, int(cx - w):int(cx + w) + 1].reshape(-1, 3)
+    validos = zona[np.isfinite(zona).all(axis=1)]
+    if len(validos) < 20:
+        return None
+    return np.median(validos, axis=0)
+
+while True:
+    if zed.grab(runtime) != sl.ERROR_CODE.SUCCESS:
+        continue
+
+    # 3) Imagen izquierda + nube de puntos (alineadas píxel a píxel)
+    zed.retrieve_image(imagen, sl.VIEW.LEFT)
+    zed.retrieve_measure(nube_zed, sl.MEASURE.XYZRGBA)
+    frame = cv2.cvtColor(imagen.get_data(), cv2.COLOR_BGRA2BGR)
+    nube = nube_zed.get_data()[:, :, :3]
+
+    # 4) Detectar con YOLO
+    resultado = modelo.predict(frame, conf=0.4, verbose=False)[0]
+
+    for caja in resultado.boxes:
+        x1, y1, x2, y2 = caja.xyxy[0].tolist()
+        nombre = modelo.names[int(caja.cls[0])]
+
+        # 5) Posición 3D del objeto
+        pos = posicion_3d(nube, x1, y1, x2, y2)
+        if pos is not None:
+            X, Y, Z = pos
+            distancia = float(np.linalg.norm(pos))
+            texto = f"{nombre} {distancia:.2f} m"
+            print(f"{nombre:<12} X={X:+.2f}  Y={Y:+.2f}  Z={Z:+.2f} m   distancia={distancia:.2f} m")
+        else:
+            texto = f"{nombre} (sin profundidad)"
+
+        cv2.rectangle(frame, (int(x1), int(y1)), (int(x2), int(y2)), (0, 255, 0), 2)
+        cv2.putText(frame, texto, (int(x1), max(20, int(y1) - 8)), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
+
+    cv2.imshow("ZED 2i + YOLO", frame)
+    if cv2.waitKey(1) & 0xFF == ord("q"):
+        break
+
+cv2.destroyAllWindows()
+zed.close()
+```
+
+Para crear el archivo, en la terminal:
+
+```bash
+nano yolo_zed.py
+```
+
+Pega el código, guarda con **Ctrl+O** → **Enter** y sal con **Ctrl+X**. (También puedes usar cualquier editor: VS Code, gedit, etc.)
+
+```bash
+source ~/zed_venv/bin/activate
+python yolo_zed.py         # q para salir
+```
+
+Para cambiar el modelo, la confianza o las clases, edita las líneas `YOLO("yolo26n.pt")` y `modelo.predict(frame, conf=0.4, ...)` (p. ej. agrega `classes=[0]` para detectar solo personas). Las secciones 7.4–7.7 explican cada parte y aplican igual a este archivo.
+
+### Opciones útiles (versión del repositorio)
 
 ```bash
 # Otro modelo: yolo26s.pt (más preciso), yolo11n.pt (generación anterior) ...
