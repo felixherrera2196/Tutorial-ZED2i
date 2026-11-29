@@ -7,7 +7,7 @@
 # ZED 2i desde cero — Tutorial paso a paso (en español)
 
 **Autor:** M. C. Felix Alejandro Herrera Atilano<br>
-Maestría en Ciencias e Ingeniería de Datos<br>
+Maestro en Ciencias e Ingeniería de Datos<br>
 Facultad de Ingeniería y Ciencias · Universidad Autónoma de Tamaulipas<br>
 IEEE Graduate Student Member · Sección Monterrey (R9) · IEEE Robotics and Automation Society · IEEE Computational Intelligence Society
 
@@ -147,7 +147,7 @@ Windows 10/11: ver el [anexo](docs/anexo_windows.md) (solo como referencia; la p
 ## Autor
 
 **M. C. Felix Alejandro Herrera Atilano**<br>
-Maestría en Ciencias e Ingeniería de Datos<br>
+Maestro en Ciencias e Ingeniería de Datos<br>
 Facultad de Ingeniería y Ciencias (FIC) — Universidad Autónoma de Tamaulipas (UAT)<br>
 IEEE Graduate Student Member · Sección Monterrey (R9) · IEEE Robotics and Automation Society · IEEE Computational Intelligence Society
 
