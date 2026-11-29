@@ -1,4 +1,14 @@
+<p align="center">
+  <img src="docs/img/logo_uat.png" alt="Universidad Autónoma de Tamaulipas" height="90">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/img/logo_fic.jpg" alt="Facultad de Ingeniería y Ciencias" height="90">
+</p>
+
 # ZED 2i desde cero — Tutorial paso a paso (en español)
+
+**Autor:** M. C. Felix Alejandro Herrera Atilano
+Maestría en Ciencias e Ingeniería de Datos
+Facultad de Ingeniería y Ciencias · Universidad Autónoma de Tamaulipas
 
 Guía práctica para poner a funcionar una cámara estéreo **Stereolabs ZED 2i** desde una PC con Ubuntu recién instalada hasta un **detector YOLO en Python que te dice dónde está cada objeto en 3D** (X, Y, Z en metros).
 
@@ -133,6 +143,14 @@ Windows 10/11: ver el [anexo](docs/anexo_windows.md) (solo como referencia; la p
 - [ ] Exportar YOLO a TensorRT para más FPS
 - [ ] Entrenar YOLO con tus propias clases
 
+## Autor
+
+**M. C. Felix Alejandro Herrera Atilano**
+Maestría en Ciencias e Ingeniería de Datos
+Facultad de Ingeniería y Ciencias (FIC) — Universidad Autónoma de Tamaulipas (UAT)
+
 ## Licencia
 
-MIT — ver [LICENSE](LICENSE). ZED, ZED SDK y ZED 2i son marcas de Stereolabs; este repositorio no es oficial.
+MIT — ver [LICENSE](LICENSE). La licencia aplica al código y a la documentación de este repositorio.
+
+Los logotipos de la Universidad Autónoma de Tamaulipas y de la Facultad de Ingeniería y Ciencias (`docs/img/`) son propiedad de sus respectivas instituciones y **no** están cubiertos por la licencia MIT. ZED, ZED SDK y ZED 2i son marcas de Stereolabs; este repositorio no es oficial de Stereolabs.
