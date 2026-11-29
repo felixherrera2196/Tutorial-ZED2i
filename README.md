@@ -8,6 +8,7 @@
 
 **Autor:** M. C. Felix Alejandro Herrera Atilano<br>
 Maestro en Ciencias e Ingeniería de Datos<br>
+Estudiante del Doctorado en Ciencias, Sistemas Agropecuarios y Medio Ambiente<br>
 Facultad de Ingeniería y Ciencias · Universidad Autónoma de Tamaulipas<br>
 IEEE Graduate Student Member · Sección Monterrey (R9) · IEEE Robotics and Automation Society · IEEE Computational Intelligence Society
 
@@ -148,8 +149,11 @@ Windows 10/11: ver el [anexo](docs/anexo_windows.md) (solo como referencia; la p
 
 **M. C. Felix Alejandro Herrera Atilano**<br>
 Maestro en Ciencias e Ingeniería de Datos<br>
+Estudiante del Doctorado en Ciencias, Sistemas Agropecuarios y Medio Ambiente<br>
 Facultad de Ingeniería y Ciencias (FIC) — Universidad Autónoma de Tamaulipas (UAT)<br>
 IEEE Graduate Student Member · Sección Monterrey (R9) · IEEE Robotics and Automation Society · IEEE Computational Intelligence Society
+
+Este tutorial forma parte de su trabajo doctoral en visión por computadora aplicada a robots agrícolas.
 
 ## Licencia
 
